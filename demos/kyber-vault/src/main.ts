@@ -570,7 +570,7 @@ function render(): void {
         <p>Verification: ${verifyLWEWithQ(state.lwe, ILLUSTRATIVE_Q) ? 'b = As + e (mod q) holds' : 'verification failed'}</p>
 
         <h3>Try to solve it by Gaussian elimination</h3>
-        <p>Exact linear algebra over Z<sub>${ILLUSTRATIVE_Q}</sub> can invert A and recover s <em>if</em> the right-hand side is clean. Add the noise and the very same procedure returns garbage.</p>
+        <p>When A is invertible, exact linear algebra over Z<sub>${ILLUSTRATIVE_Q}</sub> recovers s from the clean right-hand side. With noise, it instead returns s + A⁻¹e: an exact solution to the displayed equations that need not be the original secret. A singular A is reported separately.</p>
         <div class="controls">
           <button id="solve-clean">Solve A·s = b₀ (clean)</button>
           <button id="solve-noisy">Solve A·s = b (published noisy)</button>
@@ -852,15 +852,15 @@ function render(): void {
     <section class="panel ${state.activeTab === 'how' ? 'visible' : ''}" id="panel-how" role="tabpanel" aria-labelledby="tab-how" ${state.activeTab !== 'how' ? 'hidden' : ''}>
       <div class="card">
         <h2>How LWE works</h2>
-        <p>Five steps take you from "noisy equations" to a quantum-safe KEM. Each step below can be expanded for a plain-English explanation of the jargon.</p>
+        <p>Five steps connect noisy modular equations to ML-KEM, a key-establishment scheme designed to resist quantum attacks. The tiny visualization explains the arithmetic; its difficulty does not measure the security of the standard.</p>
         <div class="stepper" role="list" aria-label="LWE concept steps">
           <div class="step ${state.learnStep === 1 ? 'current' : ''}" role="listitem"${state.learnStep === 1 ? ' aria-current="step"' : ''}>
             <span class="step-head">1. LWE setup: publish A and b = A·s + e (mod q).</span>
-            <details><summary>What this means</summary><p>You reveal a random matrix A and a vector b. Anyone can see them. The secret s is hidden inside b, but b has been blurred by a small noise vector e. Recovering s from (A, b) is the Learning-With-Errors problem — believed hard even for quantum computers.</p></details>
+            <details><summary>What this means</summary><p>You publish a matrix A and a vector b = A·s + e modulo q. The secret s and small errors e remain unknown. All arithmetic wraps modulo q; this is not ordinary fitting of noisy measurements over the real numbers. Recovering s is the search-LWE problem, whose difficulty depends on the parameters and error distribution.</p></details>
           </div>
           <div class="step ${state.learnStep === 2 ? 'current' : ''}" role="listitem"${state.learnStep === 2 ? ' aria-current="step"' : ''}>
             <span class="step-head">2. Noise masks the linear structure and blocks direct solving.</span>
-            <details><summary>What this means</summary><p>Without e, solving A·s = b is high-school linear algebra (Gaussian elimination). The tiny errors in e mean no exact solution matches, and rounding to "the nearest small s" is exactly the hard lattice problem. The Lattice tab lets you run this and watch it fail.</p></details>
+            <details><summary>What this means</summary><p>For a full-column-rank noiseless system, modular Gaussian elimination recovers s. With unknown e, solving A·x = b need not recover that original secret. When this panel's square A is invertible, an exact x still exists: s + A⁻¹e. The task is to recover a secret consistent with the small-error model; the tiny panel does not establish hardness.</p></details>
           </div>
           <div class="step ${state.learnStep === 3 ? 'current' : ''}" role="listitem"${state.learnStep === 3 ? ' aria-current="step"' : ''}>
             <span class="step-head">3. Build public-key encryption by hiding message bits in noisy equations.</span>
@@ -868,11 +868,11 @@ function render(): void {
           </div>
           <div class="step ${state.learnStep === 4 ? 'current' : ''}" role="listitem"${state.learnStep === 4 ? ' aria-current="step"' : ''}>
             <span class="step-head">4. <abbr title="Module Learning With Errors">Module-LWE</abbr> upgrades scalars to polynomials in Z<sub>q</sub>[X]/(X<sup>256</sup>+1), q=3329.</span>
-            <details><summary>What this means</summary><p>Instead of vectors of numbers, Kyber works with small vectors (a "module") of degree-256 polynomials. This keeps keys small and lets the NTT multiply them fast, while a structured-lattice hardness assumption still holds. <abbr title="Centered Binomial Distribution">CBD</abbr> sampling is how the small noise polynomials are drawn.</p></details>
+            <details><summary>What this means</summary><p>ML-KEM uses vectors of polynomials with 256 coefficients, so their degree is below 256. Products are reduced modulo X²⁵⁶+1 and coefficient arithmetic modulo 3329. This module structure makes keys compact and supports fast NTT multiplication; security depends on the resulting structured problem remaining hard. <abbr title="Centered Binomial Distribution">CBD</abbr> sampling supplies small secret and error coefficients. See <a href="https://doi.org/10.6028/NIST.FIPS.203">FIPS 203, §§2.4 and 4</a>.</p></details>
           </div>
           <div class="step ${state.learnStep === 5 ? 'current' : ''}" role="listitem"${state.learnStep === 5 ? ' aria-current="step"' : ''}>
             <span class="step-head">5. The Fujisaki-Okamoto transform upgrades the PKE to an IND-CCA2 KEM.</span>
-            <details><summary>What this means</summary><p>The raw encryption is only safe against a passive attacker. The FO transform re-encrypts during decapsulation and rejects anything that doesn't match, closing off chosen-ciphertext attacks — the IND-CCA2 security level a real KEM needs.</p></details>
+            <details><summary>What this means</summary><p>The internal K-PKE encryption scheme is not approved for standalone use. ML-KEM wraps it in a Fujisaki–Okamoto-style construction targeting chosen-ciphertext security. After input checks, decapsulation re-encrypts its recovered value and compares ciphertexts. A comparison mismatch selects a secret-derived fallback key rather than an explicit rejection flag. See <a href="https://doi.org/10.6028/NIST.FIPS.203">FIPS 203, §§5 and 6.3</a>.</p></details>
           </div>
         </div>
         <div class="controls">
@@ -883,8 +883,8 @@ function render(): void {
         <h3>Jargon, unpacked</h3>
         <div class="glossary">
           <details><summary>HKDF-SHA256</summary><p>HMAC-based Key Derivation Function (RFC 5869). ML-KEM already outputs 32 bytes of shared secret; this demo runs it through HKDF to give the AES key an explicit, variant-bound context and a clear key schedule. That is protocol domain separation, not a claim that ML-KEM's output lacks uniformity.</p></details>
-          <details><summary>IND-CCA2</summary><p>Indistinguishability under adaptive Chosen-Ciphertext Attack — the gold-standard security goal. It means that even an attacker allowed to submit crafted ciphertexts to a decryption oracle learns nothing about a target message. ML-KEM targets this level; the FO transform is how it gets there.</p></details>
-          <details><summary>Fujisaki-Okamoto (FO) transform</summary><p>A generic recipe that turns a merely-passively-secure public-key encryption scheme into an actively-secure KEM by making decapsulation re-encrypt and verify. If verification fails it returns a pseudorandom secret ("implicit rejection") instead of an error, so failures leak nothing.</p></details>
+          <details><summary>IND-CCA2</summary><p>Indistinguishability under adaptive chosen-ciphertext attack. For a KEM, an attacker tries to distinguish the shared secret associated with a challenge ciphertext from a fresh random key, even with access to decapsulation of other ciphertexts. Querying the challenge ciphertext itself is excluded. This is a security goal under stated assumptions, not a claim that an implementation leaks no information.</p></details>
+          <details><summary>Fujisaki-Okamoto (FO) transform</summary><p>A family of constructions that builds chosen-ciphertext-secure KEMs from suitable public-key encryption and hash-function assumptions. ML-KEM uses re-encryption and implicit rejection: an internal mismatch selects a fallback derived from the secret z and received ciphertext. Timing, error handling, and the surrounding protocol still require care.</p></details>
           <details><summary>Module-LWE</summary><p>The specific hardness assumption Kyber rests on: LWE where the entries are small polynomials in a ring, arranged in a low-dimensional module. It sits between plain LWE (very conservative, big keys) and Ring-LWE (compact, more structure), trading a little structure for much smaller keys.</p></details>
         </div>
 
@@ -892,7 +892,8 @@ function render(): void {
           "ML-KEM is an approved alternative that is presently believed to be secure, even against adversaries in possession of a large-scale fault-tolerant quantum computer." - NIST FIPS 203 &sect;1.1 (the alternative is to the SP 800-56A and SP 800-56B key-establishment schemes, which the same section calls vulnerable to attacks that use sufficiently-capable quantum computers)
         </blockquote>
         <p>Attribution: CRYSTALS-Kyber authors, standardized by NIST in August 2024.</p>
-        <p>Portfolio link: ML-KEM for key agreement + iron-serpent (Serpent-256-CTR) for data encryption forms a complete hybrid encryption system.</p>
+        <p>Further reading: the supplied <a href="https://ceoeconomy.com/article/lattice-post-quantum-cryptography-explained-ml-kem-ml-dsa">CEO Economy lattice explainer (10 December 2026)</a> connects the geometric intuition to ML-KEM and ML-DSA. <a href="https://cirg.org/statements/1/">CIRG's assessment</a> distinguishes the reported quantum algorithm's asymptotic improvement from its impractical cost at current parameter sets.</p>
+        <p>Portfolio connection: ML-KEM can establish a secret for a symmetric cipher such as Serpent-256-CTR in iron-serpent. A complete protocol also needs a key schedule, authentication, and safe nonce handling; CTR encryption alone does not provide integrity.</p>
       </div>
     </section>
   </main>
