@@ -413,7 +413,7 @@ function render(): void {
       </div>
       <aside class="cl-hero-why" aria-label="Why it matters">
         <span class="cl-hero-why-label">WHY IT MATTERS</span>
-        <p class="cl-hero-why-text">A future quantum computer would break the RSA and elliptic-curve key exchange securing the internet today. ML-KEM is NIST's standardized lattice-based replacement, chosen to keep shared secrets safe against quantum attackers.</p>
+        <p class="cl-hero-why-text">Quantum computers already exist. Breaking deployed RSA or elliptic-curve key exchange would require a much larger, fault-tolerant machine than any publicly demonstrated. ML-KEM is NIST's standardized lattice-based replacement, chosen to keep shared secrets safe against quantum attackers.</p>
       </aside>
     </header>
 
