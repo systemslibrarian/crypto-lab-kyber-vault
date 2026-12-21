@@ -152,6 +152,24 @@ Generate the current dependency inventory locally with:
 npm run sbom
 ```
 
+## Further reading
+
+The visible reading section sits outside `<main>`, before the footer. Its HTML,
+this list and the repository README are generated from `src/reading.json`; the
+build checks all three copies. DOI metadata and catalog identities were checked
+on **21 December 2026 UTC**.
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **ML-KEM key establishment.** National Institute of Standards and Technology (US). Module-lattice-based key-encapsulation mechanism standard. FIPS 203, National Institute of Standards and Technology (U.S.), 2024. [doi:10.6028/NIST.FIPS.203](https://doi.org/10.6028/NIST.FIPS.203). Defines the ML-KEM algorithms and three standardized parameter sets used by the demo.
+- **SHA-3 and SHAKE building blocks.** National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, National Institute of Standards and Technology (U.S.), 2015. [doi:10.6028/NIST.FIPS.202](https://doi.org/10.6028/NIST.FIPS.202). Defines the SHA-3 and SHAKE functions referenced by ML-KEM.
+
+<!-- END GENERATED FURTHER READING -->
+
+The [verification record](docs/doi-verification.json) preserves the publisher
+metadata. This bibliographic update does not complete the full literature/Accuracy
+rollout pass or change the scientific standards-review date.
+
 ## 9. Part of the Crypto-Lab Suite
 
 This demo is part of the broader Crypto-Lab collection at https://systemslibrarian.github.io/crypto-lab/.

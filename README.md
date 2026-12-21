@@ -96,6 +96,24 @@ npm run sbom
   SHAs, axe WCAG checks, responsive/forced-colors/reduced-motion journeys, and
   Lighthouse score budgets run in CI.
 
+## Further reading
+
+The page's visible reading section sits outside `<main>`, before the footer.
+`demos/kyber-vault/src/reading.json` feeds the page and both READMEs; the build
+checks all three copies. DOI metadata, editions, corporate author names and catalog
+identities were checked on **21 December 2026 UTC**.
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **ML-KEM key establishment.** National Institute of Standards and Technology (US). Module-lattice-based key-encapsulation mechanism standard. FIPS 203, National Institute of Standards and Technology (U.S.), 2024. [doi:10.6028/NIST.FIPS.203](https://doi.org/10.6028/NIST.FIPS.203). Defines the ML-KEM algorithms and three standardized parameter sets used by the demo.
+- **SHA-3 and SHAKE building blocks.** National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, National Institute of Standards and Technology (U.S.), 2015. [doi:10.6028/NIST.FIPS.202](https://doi.org/10.6028/NIST.FIPS.202). Defines the SHA-3 and SHAKE functions referenced by ML-KEM.
+
+<!-- END GENERATED FURTHER READING -->
+
+The [verification record](demos/kyber-vault/docs/doi-verification.json) preserves
+the publisher/Crossref metadata. This citation update does not complete the full
+literature/Accuracy rollout pass or change the scientific standards-review date.
+
 ## Related Demos
 
 - [crypto-lab-kyberslash](https://systemslibrarian.github.io/crypto-lab-kyberslash/)

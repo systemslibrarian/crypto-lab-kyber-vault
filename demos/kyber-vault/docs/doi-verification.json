@@ -1,0 +1,47 @@
+{
+  "checkedUtc": "2026-12-21T02:28:38.706888+00:00",
+  "scope": "Bibliographic DOI, edition, corporate attribution and catalog-identity verification for two defining standards. Metadata reused from this session’s verified publisher/Crossref records. No new scientific review or attack/hardness work; full rollout states remain unchanged.",
+  "records": [
+    {
+      "catalogId": "CL11489",
+      "catalogRowAtCheck": 35055,
+      "doi": "10.6028/NIST.FIPS.203",
+      "crossrefDoi": "10.6028/nist.fips.203",
+      "title": "Module-lattice-based key-encapsulation mechanism standard",
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "year": "2024",
+      "publisher": "National Institute of Standards and Technology (U.S.)",
+      "crossrefPages": null,
+      "officialSource": "https://csrc.nist.gov/pubs/fips/203/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.203",
+      "note": null
+    },
+    {
+      "catalogId": "CL11472",
+      "catalogRowAtCheck": 35038,
+      "doi": "10.6028/NIST.FIPS.202",
+      "crossrefDoi": "10.6028/nist.fips.202",
+      "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+      "crossrefTitle": [
+        "SHA-3 standard :"
+      ],
+      "crossrefSubtitle": [
+        "permutation-based hash and extendable-output functions"
+      ],
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "crossrefAuthors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "year": 2015,
+      "publisher": "National Institute of Standards and Technology (U.S.)",
+      "crossrefPages": null,
+      "officialSource": "https://csrc.nist.gov/pubs/fips/202/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.202",
+      "note": null
+    }
+  ]
+}

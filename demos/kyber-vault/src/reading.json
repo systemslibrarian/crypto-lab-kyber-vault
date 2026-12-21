@@ -1,0 +1,18 @@
+[
+  {
+    "label": "ML-KEM key establishment",
+    "citation": "National Institute of Standards and Technology (US). Module-lattice-based key-encapsulation mechanism standard. FIPS 203, National Institute of Standards and Technology (U.S.), 2024.",
+    "doi": "10.6028/NIST.FIPS.203",
+    "catalogId": "CL11489",
+    "checkedUtc": "2026-12-21",
+    "note": "Defines the ML-KEM algorithms and three standardized parameter sets used by the demo."
+  },
+  {
+    "label": "SHA-3 and SHAKE building blocks",
+    "citation": "National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, National Institute of Standards and Technology (U.S.), 2015.",
+    "doi": "10.6028/NIST.FIPS.202",
+    "catalogId": "CL11472",
+    "checkedUtc": "2026-12-21",
+    "note": "Defines the SHA-3 and SHAKE functions referenced by ML-KEM."
+  }
+]
