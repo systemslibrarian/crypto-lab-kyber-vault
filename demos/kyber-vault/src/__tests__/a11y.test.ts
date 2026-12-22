@@ -13,7 +13,9 @@ describe('accessibility structure', () => {
     const tablist = document.querySelector('[role="tablist"]');
     expect(tablist).not.toBeNull();
     expect(tablist?.getAttribute('aria-label')).toBeTruthy();
-    expect(document.querySelectorAll('[role="tab"]').length).toBe(5);
+    // Five exhibits and the Challenge, which is the last tab.
+    expect(document.querySelectorAll('[role="tab"]').length).toBe(6);
+    expect(document.querySelectorAll('[role="tab"]')[5]?.textContent).toBe('Challenge');
   });
 
   it('uses a roving tabindex: exactly one selected, focusable tab', () => {

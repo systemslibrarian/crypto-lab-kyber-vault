@@ -79,6 +79,88 @@
       "checkedUtc": "2026-12-22T01:35:57.088154+00:00",
       "catalogRowAtCheck": 35035,
       "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
+    },
+    {
+      "doi": "10.1007/978-3-030-92068-5_4",
+      "openalexDoi": "10.1007/978-3-030-92068-5_4",
+      "title": "A Systematic Approach and Analysis of Key Mismatch Attacks on Lattice-Based NIST Candidate KEMs",
+      "authors": [
+        "Yue Qin",
+        "Cheng Chi",
+        "Xiaohan Zhang",
+        "Yanbin Pan",
+        "Lei Hu",
+        "Jíntai Ding"
+      ],
+      "year": 2021,
+      "venue": "Lecture notes in computer science",
+      "publisher": "Springer Science+Business Media",
+      "pages": "92–121",
+      "citation": "Yue Qin, Chi Cheng, Xiaohan Zhang, Yanbin Pan, Lei Hu, Jintai Ding. A Systematic Approach and Analysis of Key Mismatch Attacks on Lattice-Based NIST Candidate KEMs. ASIACRYPT 2021, Lecture Notes in Computer Science, Springer, 2021, pp. 92–121.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-92068-5_4",
+      "openCopyRead": "https://eprint.iacr.org/2021/123",
+      "catalogId": "EP2021-0123",
+      "checkedUtc": "2026-12-22",
+      "note": "Added with the Challenge. Title, authors, venue, year and DOI matched at OpenAlex on 2026-12-22; the abstract was read. OpenAlex lists some author names in another form (for example \"Cheng Chi\"); the citation uses the names on the paper's ePrint page."
+    },
+    {
+      "doi": "10.62056/a3n5qj888",
+      "openalexDoi": "10.62056/a3n5qj888",
+      "title": "The Perils of Limited Key Reuse: Adaptive and Parallel Mismatch Attacks with Post-processing Against Kyber",
+      "authors": [
+        "Qian Guo",
+        "Erik Mårtensson",
+        "Adrian Åström"
+      ],
+      "year": 2024,
+      "venue": "IACR Communications in Cryptology",
+      "publisher": "International Association for Cryptologic Research",
+      "pages": null,
+      "citation": "Qian Guo, Erik Mårtensson, Adrian Åström. The Perils of Limited Key Reuse: Adaptive and Parallel Mismatch Attacks with Post-processing Against Kyber. IACR Communications in Cryptology, vol. 1, no. 3, 2024.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.62056/a3n5qj888",
+      "openCopyRead": "https://doi.org/10.62056/a3n5qj888",
+      "catalogId": "CL193",
+      "checkedUtc": "2026-12-22",
+      "note": "Added with the Challenge. Title, authors, venue, year and DOI matched at OpenAlex on 2026-12-22; the abstract was read."
+    },
+    {
+      "doi": "10.1007/978-3-319-70500-2_12",
+      "openalexDoi": "10.1007/978-3-319-70500-2_12",
+      "title": "A Modular Analysis of the Fujisaki-Okamoto Transformation",
+      "authors": [
+        "Dennis Hofheinz",
+        "Kathrin Hövelmanns",
+        "Eike Kiltz"
+      ],
+      "year": 2017,
+      "venue": "Lecture notes in computer science",
+      "publisher": "Springer Science+Business Media",
+      "pages": "341–371",
+      "citation": "Dennis Hofheinz, Kathrin Hövelmanns, Eike Kiltz. A Modular Analysis of the Fujisaki-Okamoto Transformation. TCC 2017, Lecture Notes in Computer Science, Springer, 2017, pp. 341–371.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-319-70500-2_12",
+      "openCopyRead": "https://eprint.iacr.org/2017/604",
+      "catalogId": "CL270",
+      "checkedUtc": "2026-12-22",
+      "note": "Added with the Challenge. Title, authors, venue, year and DOI matched at OpenAlex on 2026-12-22; the abstract was read."
+    },
+    {
+      "doi": "10.1007/978-3-031-86602-9_12",
+      "openalexDoi": "10.1007/978-3-031-86602-9_12",
+      "title": "Treating Dishonest Ciphertexts in Post-quantum KEMs – Explicit vs. Implicit Rejection in the FO Transform",
+      "authors": [
+        "Kathrin Hövelmanns",
+        "Mikhail Kudinov"
+      ],
+      "year": 2025,
+      "venue": "Lecture notes in computer science",
+      "publisher": "Springer Science+Business Media",
+      "pages": "325–350",
+      "citation": "Kathrin Hövelmanns, Mikhail Kudinov. Treating Dishonest Ciphertexts in Post-quantum KEMs – Explicit vs. Implicit Rejection in the FO Transform. PQCrypto 2025, Lecture Notes in Computer Science, Springer, 2025, pp. 325–350.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-031-86602-9_12",
+      "openCopyRead": "https://eprint.iacr.org/2025/062",
+      "catalogId": "CL7436",
+      "checkedUtc": "2026-12-22",
+      "note": "Added with the Challenge. Title, authors, venue, year and DOI matched at OpenAlex on 2026-12-22; the abstract was read."
     }
   ],
   "catalogSelection": {

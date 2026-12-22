@@ -17,7 +17,9 @@ standard derived from CRYSTALS-Kyber. It runs ML-KEM-512, ML-KEM-768, and
 ML-KEM-1024 through key generation, encapsulation, and decapsulation. A
 teaching-only KEM–DEM path uses one KEM (ML-KEM) to establish a shared secret and derives a variant-bound AES-256-GCM key with
 HKDF-SHA256. ML-KEM establishes a key; it is not message encryption or peer
-authentication.
+authentication. A last tab, **Challenge**, lets students write a key-mismatch
+attack in Python against a toy ML-KEM server that reuses its key, and see the
+re-encryption check stop the same program.
 
 The envelope displays the first eight bytes of SHA-256 over the recipient public key as 16 hexadecimal digits. The decryptor never consults this display field. Authenticating a recipient requires a separate, trusted binding between their identity and public key.
 
@@ -37,6 +39,12 @@ The envelope displays the first eight bytes of SHA-256 over the recipient public
 5. **Parameters, wire costs, and reproducible benchmarks** — compares complete
    construction-level key material, then records warm-up plus raw samples with
    median/p95 summaries, environment metadata, and JSON/CSV export.
+6. **Challenge** — students write `recover(oracle)` in Python, in the page, to
+   recover the secret of a toy K-PKE server (128 coefficients, k = 1) that
+   reuses its key without the Fujisaki–Okamoto transform, from "the keys match"
+   answers alone; then the same program runs against explicit and implicit
+   rejection and wins nothing. Details, the Python kit and the loosened security
+   policy: `demos/kyber-vault/README.md`, section 9.
 
 ## When to Use It
 
@@ -91,7 +99,9 @@ npm run sbom
 - [Security policy](./SECURITY.md)
 - [Threat model](./THREAT-MODEL.md)
 - [Known limitations](./KNOWN-LIMITATIONS.md)
-- Pinned NIST ACVP conformance vectors, strict CSP/off-origin browser tests,
+- Pinned NIST ACVP conformance vectors, Content Security Policy and off-origin
+  browser tests (the policy names no other host; it was loosened for the Python
+  Challenge, see `demos/kyber-vault/README.md`),
   dependency audit and review, a generated CycloneDX SBOM, immutable Action
   SHAs, axe WCAG checks, responsive/forced-colors/reduced-motion journeys, and
   Lighthouse score budgets run in CI.
@@ -109,6 +119,10 @@ identities were checked on **21 December 2026 UTC**.
 - **SHA-3 and SHAKE building blocks.** National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, National Institute of Standards and Technology (U.S.), 2015. [doi:10.6028/NIST.FIPS.202](https://doi.org/10.6028/NIST.FIPS.202). Defines the SHA-3 and SHAKE functions referenced by ML-KEM.
 - **HKDF for the teaching KEM–DEM wrapper.** H. Krawczyk, P. Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, RFC Editor, 2010. [doi:10.17487/RFC5869](https://doi.org/10.17487/RFC5869). Defines the extract-and-expand derivation used after encapsulation in this lab’s teaching KEM–DEM message path. This wrapper is separate from the FIPS 203 ML-KEM algorithm and does not establish compatibility with a complete messaging protocol.
 - **GCM for the teaching message wrapper.** Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007. [doi:10.6028/NIST.SP.800-38D](https://doi.org/10.6028/NIST.SP.800-38D). The authenticated-encryption mode for the message encrypted under the derived key. Its nonce, associated-data and tag requirements belong to the DEM layer, separately from ML-KEM encapsulation and decapsulation.
+- **Key-mismatch attacks on lattice KEMs.** Yue Qin, Chi Cheng, Xiaohan Zhang, Yanbin Pan, Lei Hu, Jintai Ding. A Systematic Approach and Analysis of Key Mismatch Attacks on Lattice-Based NIST Candidate KEMs. ASIACRYPT 2021, Lecture Notes in Computer Science, Springer, 2021, pp. 92–121. [doi:10.1007/978-3-030-92068-5_4](https://doi.org/10.1007/978-3-030-92068-5_4). Measures a key-mismatch attack by the number of queries it needs, and finds lower bounds on the average number of queries against lattice-based NIST candidate KEMs. The Challenge’s attack is a simple attack of this kind on a toy server.
+- **Mismatch attacks on Kyber’s inner encryption.** Qian Guo, Erik Mårtensson, Adrian Åström. The Perils of Limited Key Reuse: Adaptive and Parallel Mismatch Attacks with Post-processing Against Kyber. IACR Communications in Cryptology, vol. 1, no. 3, 2024. [doi:10.62056/a3n5qj888](https://doi.org/10.62056/a3n5qj888). Studies Kyber.CPAPKE, the encryption scheme inside Kyber, under key-mismatch queries, and concludes that key reuse in Kyber.CPAPKE must be strictly prohibited.
+- **The Fujisaki–Okamoto transform.** Dennis Hofheinz, Kathrin Hövelmanns, Eike Kiltz. A Modular Analysis of the Fujisaki-Okamoto Transformation. TCC 2017, Lecture Notes in Computer Science, Springer, 2017, pp. 341–371. [doi:10.1007/978-3-319-70500-2_12](https://doi.org/10.1007/978-3-319-70500-2_12). A modular set of transformations that turn a weakly secure public-key encryption scheme into one that is secure against chosen-ciphertext attacks in the random oracle model, also when decryption can fail.
+- **Explicit or implicit rejection.** Kathrin Hövelmanns, Mikhail Kudinov. Treating Dishonest Ciphertexts in Post-quantum KEMs – Explicit vs. Implicit Rejection in the FO Transform. PQCrypto 2025, Lecture Notes in Computer Science, Springer, 2025, pp. 325–350. [doi:10.1007/978-3-031-86602-9_12](https://doi.org/10.1007/978-3-031-86602-9_12). Compares the two ways a Fujisaki–Okamoto KEM can refuse a dishonest ciphertext, a failure symbol or a pseudo-random key, and shows that in the classical random oracle model explicit rejection is not less secure than implicit rejection, up to a rare edge case.
 
 <!-- END GENERATED FURTHER READING -->
 

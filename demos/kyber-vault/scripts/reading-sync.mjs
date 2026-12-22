@@ -10,7 +10,7 @@ const markdown = records.map((r) => `- **${r.label}.** ${citation(r)} [doi:${r.d
 const items = records.map((r) => `      <li role="listitem"><strong>${escape(r.label)}.</strong> ${escape(citation(r))} <a href="https://doi.org/${escape(r.doi)}" target="_blank" rel="noopener noreferrer">doi:${escape(r.doi)}</a>. ${escape(r.note)}</li>`).join('\n');
 const html = `<section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>These standards define ML-KEM and its SHA-3/SHAKE building blocks.</p>
+    <p>These standards define ML-KEM and its SHA-3/SHAKE building blocks. The papers explain the key-mismatch attack in the Challenge and the two ways a KEM can refuse a ciphertext.</p>
     <ul role="list">
 ${items}
     </ul>

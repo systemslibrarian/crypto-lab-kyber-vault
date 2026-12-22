@@ -67,9 +67,25 @@ async function driveAndScan(page: Page, theme: string): Promise<void> {
   await page.locator('#bf-next').click();
   await prepare(page);
   await scan(page, `${theme} / ntt butterfly`);
+
+  // The Challenge: every folded part open, once with a finished batch and once with a
+  // program that stopped with an error.
+  await page.locator('#tab-challenge').click();
+  await expect(page.locator('#challenge [data-challenge-part="title"]')).toBeVisible();
+  await prepare(page);
+  await page.locator('#student-load-worked').click();
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 120_000 });
+  await expect(page.locator('#student-wins')).toHaveText('10');
+  await scan(page, `${theme} / Challenge result`);
+  await page.locator('#student-code').fill('def recover(oracle) -> list[int]:\n    raise RuntimeError("stopped on purpose")\n');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 120_000 });
+  await scan(page, `${theme} / Challenge error`);
 }
 
 test('no WCAG A/AA violations across dynamic states (dark)', async ({ page }) => {
+  test.setTimeout(180_000);
   await page.goto('.');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await driveAndScan(page, 'dark');

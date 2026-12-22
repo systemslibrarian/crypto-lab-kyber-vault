@@ -1611,3 +1611,64 @@ abbr[title] {
     forced-color-adjust: auto;
   }
 }
+
+/* ---- Student Challenge (the shared panel brings its own stylesheet) ---- */
+/* The callout is drawn with the first paint, before the panel's chunk and its stylesheet
+   arrive, so it is styled here. The panel itself is the last tab, #panel-challenge. */
+.challenge-callout {
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  padding: 0.65rem 1rem;
+  background: color-mix(in oklab, var(--accent) 8%, var(--bg1));
+}
+.challenge-callout a {
+  color: var(--accent);
+  font-weight: 700;
+}
+.challenge-callout a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-accent: var(--accent);
+  --student-accent-hover: var(--accent);
+  --student-accent-ink: #062117;
+  --student-bg: var(--bg0);
+  --student-bg-raised: var(--bg2);
+  --student-surface: var(--bg1);
+  --student-surface-2: var(--bg2);
+  /* Between --bg2 and --line: muted text on it keeps 5.8:1. */
+  --student-surface-3: #1b2738;
+  --student-border: var(--line);
+  --student-border-strong: var(--line-control);
+  --student-text: var(--ink0);
+  --student-text-dim: var(--ink1);
+  --student-text-muted: var(--ink2);
+  --student-neutral: var(--ink1);
+  --student-neutral-bg: var(--bg2);
+  --student-ok: var(--ok);
+  --student-ok-bg: #0e2a1c;
+  --student-ok-ink: #d4fbe3;
+  --student-warning: var(--warn);
+  --student-warning-bg: #2b2411;
+  --student-alarm: var(--danger);
+  --student-alarm-bg: #2e1517;
+  --student-alarm-ink: #ffdcd9;
+  --student-mono: var(--mono);
+  --student-display: var(--sans);
+  min-width: 0;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background-color: var(--bg1);
+  box-shadow: var(--shadow);
+  /* Clears the sticky top bar when a link scrolls the panel into view. */
+  scroll-margin-top: 5rem;
+}
+#challenge pre code { padding: 0; border: 0; background: none; font-size: inherit; }
+#challenge .student-query code { padding: 0; border: 0; background: none; border-radius: 0; }
+#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
+#challenge > .challenge-load-error { margin: 0; color: var(--ink0); }
+/* A game has up to 256 key checks of 112 bytes each: keep their list in its own scroll box. */
+#challenge #student-trace { max-height: 36rem; overflow-y: auto; padding-right: 0.25rem; }

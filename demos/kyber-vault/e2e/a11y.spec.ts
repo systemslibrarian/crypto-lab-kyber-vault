@@ -11,7 +11,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 
-const TAB_IDS = ['encaps', 'lattice', 'params', 'compare', 'how'] as const;
+const TAB_IDS = ['encaps', 'lattice', 'params', 'compare', 'how', 'challenge'] as const;
 
 /**
  * Neutralize animations/transitions/opacity so nothing is mid-fade (which can
@@ -97,6 +97,8 @@ async function scanEveryTab(page: Page, themeLabel: string): Promise<void> {
     await page.locator(`#tab-${id}`).click();
     // Re-render swaps the visible panel; wait for it to be shown.
     await expect(page.locator(`#panel-${id}`)).toBeVisible();
+    // The Challenge arrives in its own chunk: wait until the panel stands on the page.
+    if (id === 'challenge') await expect(page.locator('#challenge [data-challenge-part="title"]')).toBeVisible();
     await prepare(page);
     expect(
       await minimumControlBoundaryRatio(page),
@@ -107,6 +109,8 @@ async function scanEveryTab(page: Page, themeLabel: string): Promise<void> {
 }
 
 test('no WCAG A/AA violations in dark theme', async ({ page }) => {
+  // Seven scans now, with the Challenge tab, whose panel arrives in its own chunk.
+  test.setTimeout(120_000);
   await page.goto('.');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await prepare(page);

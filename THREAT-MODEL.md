@@ -19,8 +19,10 @@ The important boundaries are:
 5. user-controlled plaintext and tampered demo ciphertexts.
 
 No backend receives generated keys, messages, or benchmark data. The production
-Content Security Policy uses `connect-src 'none'`, and browser tests fail on any
-off-origin runtime request.
+Content Security Policy uses `connect-src 'self'`: the page may fetch only its own
+files, such as the self-hosted Python runtime of the Challenge. No directive names
+another host, and browser tests fail on any off-origin runtime request, also while
+student Python runs.
 
 ## Assets
 
@@ -47,7 +49,7 @@ off-origin runtime request.
 | Goal | Controls |
 | --- | --- |
 | Correct ML-KEM behavior | Pinned NIST ACVP vectors for all profiles, invalid-key cases, malformed-length tests, and implicit-rejection tests |
-| Prevent runtime exfiltration | Static hosting, strict CSP, `connect-src 'none'`, no third-party runtime requests, and browser regression tests |
+| Prevent runtime exfiltration | Static hosting, a CSP that names no other host (`connect-src 'self'`, no `'unsafe-eval'`), no third-party runtime requests, and browser regression tests |
 | Protect hybrid ciphertext integrity | HKDF context binding and AES-256-GCM authentication, including a tamper-failure test |
 | Make supply-chain changes reviewable | Exact ML-KEM pin, npm lockfile/integrity receipt, vulnerability audit, dependency review, SBOM artifact, Dependabot, and immutable Action SHAs |
 | Prevent unsupported claims | Primary-source links, dated review status, visible errata, explicit Kyber/ML-KEM and toy/real boundaries |
@@ -67,6 +69,14 @@ GitHub account, or maintainer credential.
 - Garbage collection prevents guaranteed erasure of all secret copies.
 - A meta-delivered CSP cannot set `frame-ancestors`; GitHub Pages does not let
   this repository configure arbitrary response headers.
+- The policy was stricter before the Python Challenge. So that student Python runs
+  in the page, `script-src` now also allows `'unsafe-inline'`, `'wasm-unsafe-eval'`
+  and `blob:`, `connect-src` allows `'self'` (it was `'none'`), and `worker-src`
+  allows `'self'` and `blob:` (it was `'none'`). The policy would therefore no longer
+  block an injected inline script. The page's HTML has no inline script; the only
+  inline script is the one in the sandboxed frame (without `allow-same-origin`)
+  that runs the student's Python, and `'unsafe-eval'` and every other host stay
+  forbidden.
 - The demo does not authenticate public keys, so it is vulnerable to active key
   substitution if treated as a protocol.
 - Browser CSPRNG, Web Crypto, JIT, and native code remain trusted dependencies.

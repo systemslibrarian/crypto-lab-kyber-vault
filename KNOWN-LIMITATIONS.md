@@ -35,9 +35,14 @@ Last reviewed: **September 19, 2026**
 
 ## Browser and hosting
 
-- GitHub Pages controls HTTP response headers. The meta CSP is strict for loaded
-  content but cannot express `frame-ancestors`, sandboxing, or CSP reporting, so
-  it is not equivalent to a complete header-delivered policy.
+- GitHub Pages controls HTTP response headers. The meta CSP names no other host
+  for loaded content but cannot express `frame-ancestors`, sandboxing, or CSP
+  reporting, so it is not equivalent to a complete header-delivered policy.
+- Since the Python Challenge, the policy also allows inline scripts,
+  WebAssembly compilation (`'wasm-unsafe-eval'`), `blob:` scripts and workers,
+  and requests to the page's own origin. The in-page Python runner needs these.
+  The policy is therefore weaker against script injection than before; it still
+  forbids `'unsafe-eval'` and requests to any other site.
 - A malicious browser extension, compromised browser/OS, same-origin script
   injection, or local memory observer can defeat the page's protections.
 - The site requires modern browser support for modules, Web Crypto, X25519 for

@@ -1,0 +1,370 @@
+{
+  "recordedAt": "2026-12-22T23:09:53.289Z",
+  "testFile": "src/__tests__/key-mismatch.test.ts",
+  "sourceSha256": "090ea5709f5570d10a0f8cfb7499e80dfd291f70e9b3f6f29bf6bfc63aa830f4",
+  "baselineArtifactSha256": "6f8203196bd8399ba4b64eac7eaec1c94b6f848e4e1221f0384839ac5b5068ea",
+  "restoredArtifactSha256": "6f8203196bd8399ba4b64eac7eaec1c94b6f848e4e1221f0384839ac5b5068ea",
+  "mutations": [
+    {
+      "name": "a coefficient one away counts as right",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "61e7d6ed7a9dfd63007a1814543213d5a950f37966a7c16b88e87dcd3f3047b1",
+      "failedTest": "needs every coefficient right, and calls a win against the check luck"
+    },
+    {
+      "name": "one wrong coefficient is forgiven",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "4d21d83f689bee0836a2b33b20e3000f4b3b46efed90dc84d99658a888731b45",
+      "failedTest": "needs every coefficient right, and calls a win against the check luck"
+    },
+    {
+      "name": "a right answer against the check is not counted",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "c1d9ad3ee44f4c52d523edc262231645b56f2ab66281d922c3ebd3e0f947ddfd",
+      "failedTest": "needs every coefficient right, and calls a win against the check luck"
+    },
+    {
+      "name": "explicit rejection is taken for the open server",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "83fa762d7211af929cc7b18fe7315172849515b93455be56f1ad8e2af9b67926",
+      "failedTest": "needs every coefficient right, and calls a win against the check luck"
+    },
+    {
+      "name": "a lucky win is not called luck",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "aa246ea7d7b314539d0183383b9ef3bcd2dbf8ae3b839874cf57b9271239468d",
+      "failedTest": "needs every coefficient right, and calls a win against the check luck"
+    },
+    {
+      "name": "the open server keys with G instead of H",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "6a719c310976ebfd83d8a4c9ddb4ae57604b4cd880065a0a083a22f4c0eb2ce8",
+      "failedTest": "answers as each of the three servers"
+    },
+    {
+      "name": "the re-encryption check is skipped",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "35cde413c4b854111d1861f2caf874702d6d04c851af8b5bfba2a3c398daff9a",
+      "failedTest": "answers as each of the three servers"
+    },
+    {
+      "name": "the re-encryption check compares only u",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "cfe64bcdca2fdc66a13dfeb406e9da7e475540cb1800bde50ae3b78a72da75fa",
+      "failedTest": "answers as each of the three servers"
+    },
+    {
+      "name": "the re-encryption check compares only v",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "5c7125a7bf1950c220cb0c7b15b7b4730d412516c17238660290883549730afb",
+      "failedTest": "answers as each of the three servers"
+    },
+    {
+      "name": "the re-encryption randomness ignores H(ek)",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "87baa559c7f1c1fb685f847527be3f16d072b8c80dabb4bf93f56ac6d9ee4fc9",
+      "failedTest": "answers as each of the three servers"
+    },
+    {
+      "name": "implicit rejection gives no key",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "bda7e255d614b7720cb48f0462f57ad6fe33fa2bba1015508660755081382502",
+      "failedTest": "answers as each of the three servers"
+    },
+    {
+      "name": "the fallback key ignores z",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "432b3cc3b2e1888d6f765a38cd132793caf8762e5e3a1fdd8fb0ff29780e70dd",
+      "failedTest": "answers as each of the three servers"
+    },
+    {
+      "name": "explicit rejection still gives H(m′)",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "635c09322c42746422ca42abf1a1e9a80cc36a30ac995995a73cc13e1f2bf4f5",
+      "failedTest": "is won by the key-mismatch attack against key reuse and never against the re-encryption check"
+    },
+    {
+      "name": "a failure matches an all-zero key",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "4887c7dc8782017a83918d09089cf6e176e8b0eaf6b49613b8e4b38005b46db1",
+      "failedTest": "answers as each of the three servers"
+    },
+    {
+      "name": "every game has the same key pair",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "69cf11e9f5634a847ae8312c89bb51c15ccc68a137dab33dd15c545b95a1a1a8",
+      "failedTest": "draws a new key pair for every game"
+    },
+    {
+      "name": "every game has the same z",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "8e5cea93243272e79c1fa3c6d039a4e937c7dfc82fd6440f044f975b2e1f8071",
+      "failedTest": "draws a new key pair for every game"
+    },
+    {
+      "name": "info() also discloses the secret",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "d302197896a104362fdf94f528305115216c1deff2ac7505c4bb10da63cbe2f8",
+      "failedTest": "pins the budget, the limits and what info() discloses"
+    },
+    {
+      "name": "more key checks than the page says",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "16be8bd5ef88c2150c468aa3a9b1327cc8d8e5fd348cc924256422bab4ed5559",
+      "failedTest": "pins the budget, the limits and what info() discloses"
+    },
+    {
+      "name": "more pairs in one call than the page says",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "7842ae8b1c6fafb2a2b257df2569993295bef4ab3f303ab56bf6c386fd92267c",
+      "failedTest": "pins the budget, the limits and what info() discloses"
+    },
+    {
+      "name": "more free calls than the page says",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "14a599522ae7b31140891414a284f094eb2e7914d30f0c359ebf083abf500baf",
+      "failedTest": "pins the budget, the limits and what info() discloses"
+    },
+    {
+      "name": "the implicit-rejection server is missing",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "5e17f68ac5020b4e98523744b101865f975e94237232dd28ed1d9ed24858f06b",
+      "failedTest": "pins the budget, the limits and what info() discloses"
+    },
+    {
+      "name": "the check budget is not enforced",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "c4ab4ce09be62375794042af044610133ff3b527986082f3d40cdca37830e5d4",
+      "failedTest": "stops the game on a wrong answer, a wrong argument or too many calls"
+    },
+    {
+      "name": "the info limit is not enforced",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "e5042724305a6c88e3b0f7ed64f622bd18e30d783a20080f63c2eaa364c28285",
+      "failedTest": "stops the game on a wrong answer, a wrong argument or too many calls"
+    },
+    {
+      "name": "info() accepts an argument",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "c8de906636720806ed4c190b13839ff90840d56b29e194184c62a82cea93d484",
+      "failedTest": "stops the game on a wrong answer, a wrong argument or too many calls"
+    },
+    {
+      "name": "a single check is free",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "403354637e793e2bdc74b8bc7b6a99de305eae8d25fb585108e8383fc8e8be2f",
+      "failedTest": "stops the game on a wrong answer, a wrong argument or too many calls"
+    },
+    {
+      "name": "check_many costs one check per call",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "91fb98f9950ce5aa5ae3658d19657da7b57a7dda76dc2610098e2b2a8a87db2e",
+      "failedTest": "stops the game on a wrong answer, a wrong argument or too many calls"
+    },
+    {
+      "name": "the last pair of a list is free",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "fbda52825d23fadd6d74454653289a8f76b100ca78320de0bd412602de193d93",
+      "failedTest": "stops the game on a wrong answer, a wrong argument or too many calls"
+    },
+    {
+      "name": "one pair too many in one call is accepted",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "6f928dfd618a1571949aceb0d9b5cb69825611a95cea10c7948b4fb7625a847f",
+      "failedTest": "stops the game on a wrong answer, a wrong argument or too many calls"
+    },
+    {
+      "name": "an empty list is accepted",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "88fcbcb07f3e5bad67ee0294834b89241d8a157461f00a722b1a0700acb67652",
+      "failedTest": "stops the game on a wrong answer, a wrong argument or too many calls"
+    },
+    {
+      "name": "a pair of three values is accepted",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "d6e3a14962c791f01ffbfefa6aa25b5fde10932ae74c5395af58d4f587527c67",
+      "failedTest": "stops the game on a wrong answer, a wrong argument or too many calls"
+    },
+    {
+      "name": "check_many answers in reverse order",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "5a95d86d59c042790b1b8bc2b6aff2b2f0ef3c3192cdcd60e1b371998f6b94c9",
+      "failedTest": "answers many key checks in one call, in order"
+    },
+    {
+      "name": "a third argument is ignored",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "7ae58db42503f1c93c55ca6b2b187ca68e2767de066d181d5d0fced5e97bca52",
+      "failedTest": "stops the game on a wrong answer, a wrong argument or too many calls"
+    },
+    {
+      "name": "a short ciphertext is accepted",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "711bbb4be8021e744da4ebf28eb19da9712d0e7bfa88957c7fa226c46048e172",
+      "failedTest": "stops the game on a wrong answer, a wrong argument or too many calls"
+    },
+    {
+      "name": "a list of numbers is taken as a ciphertext",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "1430eb9af915f794b024e4ff7ab262d66cc735d9488fb11b9647aab5749e58f3",
+      "failedTest": "stops the game on a wrong answer, a wrong argument or too many calls"
+    },
+    {
+      "name": "a key of any length is accepted",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "66b1da506e6d96441b8306b487df61049ee240326a74f3bc3f0379fc66de10c4",
+      "failedTest": "stops the game on a wrong answer, a wrong argument or too many calls"
+    },
+    {
+      "name": "a longer answer is accepted",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "2d000f0e707952f609e6785fb78392214895a40e4633bed4db16a70cb9873125",
+      "failedTest": "stops the game on a wrong answer, a wrong argument or too many calls"
+    },
+    {
+      "name": "a shorter answer is accepted",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "0f6ce5302add7c32d3cac5bcedec17efd2b07844593feda826128fbb888e1f77",
+      "failedTest": "stops the game on a wrong answer, a wrong argument or too many calls"
+    },
+    {
+      "name": "a list of numbers is taken as a key",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "4651dd73101d45d5cabdbfb5f7f6b16cbd093e3704925c6600092d5454231a77",
+      "failedTest": "stops the game on a wrong answer, a wrong argument or too many calls"
+    },
+    {
+      "name": "a coefficient of 3 is accepted",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "ac29ac6982e3c021fa489622126953e94d74809911409907d322a6f974a5a0d1",
+      "failedTest": "stops the game on a wrong answer, a wrong argument or too many calls"
+    },
+    {
+      "name": "a fraction is accepted as a coefficient",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "4d4659cdfb4b997c72964cbf1391fad1353e231bcc75b8dec5a202daa2013881",
+      "failedTest": "stops the game on a wrong answer, a wrong argument or too many calls"
+    },
+    {
+      "name": "text is accepted as an answer",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "cce4ae7bd14ac633feeb806cb2442ee0f54642c8c0b30d17e94117267e0c772f",
+      "failedTest": "stops the game on a wrong answer, a wrong argument or too many calls"
+    },
+    {
+      "name": "no checks is not named",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "efbb32a51aaffc4f4e9aa3aeab896ef379a5696bcbb2efdecd25d20baf9e9748",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "no match at all is not named",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "6801aabea364dcd97172f1fd3171b1f363b5d9df9b3d1ee78a062f6667382c41",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "explicit rejection gets the wrong reason",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "1c44dd91a2b46918aaf938bb43aa43dad0617f099790c14a74299623d8f76ce2",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the list of wrong positions is not shortened",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "4a2a1f81d2beb625be314ef876a3f8a22bb89aa82beea25bb6c292aba60035c7",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "every check counts as a match",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "8db2adde4a4e24f46455eb35c6462abfa9da756a3b0c43182b2172ce88488ace",
+      "failedTest": "records the secret, the answer and the counts after the game"
+    },
+    {
+      "name": "the open server counts its checks as refused",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "26b616a85fb3feeda39b9ba39cef18158e6b3cfb52479ecea155e2b81cb1fb49",
+      "failedTest": "records the secret, the answer and the counts after the game"
+    },
+    {
+      "name": "checks are counted twice",
+      "file": "src/challenge/key-mismatch.ts",
+      "artifactSha256": "04e971ae380bb1b5e5130e969283efae102690b339afa4581229693e6f620854",
+      "failedTest": "records the secret, the answer and the counts after the game"
+    },
+    {
+      "name": "Compress rounds down",
+      "file": "src/crypto/toy-kpke.ts",
+      "artifactSha256": "ca50ac0d21d804b8c8c053086c34f11d540a2ce9f5e05bb65e82da7a2301a49d",
+      "failedTest": "reproduces the published hash values and the independent fixture"
+    },
+    {
+      "name": "Decompress rounds down",
+      "file": "src/crypto/toy-kpke.ts",
+      "artifactSha256": "f34eb35061b005483fa5c79413e930731aae01a9f05dfee9d757174044ed2f7b",
+      "failedTest": "reproduces the published hash values and the independent fixture"
+    },
+    {
+      "name": "X^128 wraps round to +1",
+      "file": "src/crypto/toy-kpke.ts",
+      "artifactSha256": "ef3cbf3d5aa08a824e37030016c3217828880cab7aa4ed33d831dc3dcf531fc1",
+      "failedTest": "reproduces the published hash values and the independent fixture"
+    },
+    {
+      "name": "CBD subtracts the wrong half",
+      "file": "src/crypto/toy-kpke.ts",
+      "artifactSha256": "9900e23086a5acd2c1687985289f5e3cd2307e77ef23f6aa3251496238ad18ac",
+      "failedTest": "reproduces the published hash values and the independent fixture"
+    },
+    {
+      "name": "A takes words of q and more modulo q",
+      "file": "src/crypto/toy-kpke.ts",
+      "artifactSha256": "57ab4a4af15c2cc4ed45c746abb37942039d2fb3ecd18ccfbf069d36eba4eb40",
+      "failedTest": "reproduces the published hash values and the independent fixture"
+    },
+    {
+      "name": "ByteEncode puts the most significant bit first",
+      "file": "src/crypto/toy-kpke.ts",
+      "artifactSha256": "21d8ba12842d3b4b801d163fd784e076818a29e43e317bd54cfc8a1d154b884d",
+      "failedTest": "reproduces the published hash values and the independent fixture"
+    },
+    {
+      "name": "KeyGen hashes d without k",
+      "file": "src/crypto/toy-kpke.ts",
+      "artifactSha256": "1c80fab462c9691eafc6f746851b0b8667ca9ef06627654fc29dd2798bf7f469",
+      "failedTest": "reproduces the published hash values and the independent fixture"
+    },
+    {
+      "name": "the key error e equals s",
+      "file": "src/crypto/toy-kpke.ts",
+      "artifactSha256": "9b8870012efc95670d41c15ffbe30d701b4dc2be0f3e9e55d540f898f54b8c8b",
+      "failedTest": "reproduces the published hash values and the independent fixture"
+    },
+    {
+      "name": "e1 reuses the nonce of y",
+      "file": "src/crypto/toy-kpke.ts",
+      "artifactSha256": "b2f58c3235836904b5f39de83126c7197cc59876c11dadcaa9012317bbb41bca",
+      "failedTest": "reproduces the published hash values and the independent fixture"
+    },
+    {
+      "name": "decryption adds s u",
+      "file": "src/crypto/toy-kpke.ts",
+      "artifactSha256": "55fcb5bdb9ffa1164658cde838f390f8cc4e043b3298eee87b0c7ee6d6d3ec47",
+      "failedTest": "reproduces the published hash values and the independent fixture"
+    },
+    {
+      "name": "H is cut-down SHA3-512",
+      "file": "src/crypto/toy-kpke.ts",
+      "artifactSha256": "4de5c919bfb655b3e7188ff9cde62854b9a3b55d0c7dced01144fb8c3cb0123f",
+      "failedTest": "reproduces the published hash values and the independent fixture"
+    },
+    {
+      "name": "J is SHAKE128",
+      "file": "src/crypto/toy-kpke.ts",
+      "artifactSha256": "234e28d3fe65cc94d78fc48ec865a1c6da6100023638f65b39c79f1e2d221c49",
+      "failedTest": "reproduces the published hash values and the independent fixture"
+    }
+  ],
+  "allKilled": true
+}

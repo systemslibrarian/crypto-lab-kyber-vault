@@ -30,5 +30,37 @@
     "catalogId": "CL11469",
     "checkedUtc": "2026-12-22",
     "note": "The authenticated-encryption mode for the message encrypted under the derived key. Its nonce, associated-data and tag requirements belong to the DEM layer, separately from ML-KEM encapsulation and decapsulation."
+  },
+  {
+    "label": "Key-mismatch attacks on lattice KEMs",
+    "citation": "Yue Qin, Chi Cheng, Xiaohan Zhang, Yanbin Pan, Lei Hu, Jintai Ding. A Systematic Approach and Analysis of Key Mismatch Attacks on Lattice-Based NIST Candidate KEMs. ASIACRYPT 2021, Lecture Notes in Computer Science, Springer, 2021, pp. 92–121.",
+    "doi": "10.1007/978-3-030-92068-5_4",
+    "catalogId": "EP2021-0123",
+    "checkedUtc": "2026-12-22",
+    "note": "Measures a key-mismatch attack by the number of queries it needs, and finds lower bounds on the average number of queries against lattice-based NIST candidate KEMs. The Challenge’s attack is a simple attack of this kind on a toy server."
+  },
+  {
+    "label": "Mismatch attacks on Kyber’s inner encryption",
+    "citation": "Qian Guo, Erik Mårtensson, Adrian Åström. The Perils of Limited Key Reuse: Adaptive and Parallel Mismatch Attacks with Post-processing Against Kyber. IACR Communications in Cryptology, vol. 1, no. 3, 2024.",
+    "doi": "10.62056/a3n5qj888",
+    "catalogId": "CL193",
+    "checkedUtc": "2026-12-22",
+    "note": "Studies Kyber.CPAPKE, the encryption scheme inside Kyber, under key-mismatch queries, and concludes that key reuse in Kyber.CPAPKE must be strictly prohibited."
+  },
+  {
+    "label": "The Fujisaki–Okamoto transform",
+    "citation": "Dennis Hofheinz, Kathrin Hövelmanns, Eike Kiltz. A Modular Analysis of the Fujisaki-Okamoto Transformation. TCC 2017, Lecture Notes in Computer Science, Springer, 2017, pp. 341–371.",
+    "doi": "10.1007/978-3-319-70500-2_12",
+    "catalogId": "CL270",
+    "checkedUtc": "2026-12-22",
+    "note": "A modular set of transformations that turn a weakly secure public-key encryption scheme into one that is secure against chosen-ciphertext attacks in the random oracle model, also when decryption can fail."
+  },
+  {
+    "label": "Explicit or implicit rejection",
+    "citation": "Kathrin Hövelmanns, Mikhail Kudinov. Treating Dishonest Ciphertexts in Post-quantum KEMs – Explicit vs. Implicit Rejection in the FO Transform. PQCrypto 2025, Lecture Notes in Computer Science, Springer, 2025, pp. 325–350.",
+    "doi": "10.1007/978-3-031-86602-9_12",
+    "catalogId": "CL7436",
+    "checkedUtc": "2026-12-22",
+    "note": "Compares the two ways a Fujisaki–Okamoto KEM can refuse a dishonest ciphertext, a failure symbol or a pseudo-random key, and shows that in the classical random oracle model explicit rejection is not less secure than implicit rejection, up to a rare edge case."
   }
 ]

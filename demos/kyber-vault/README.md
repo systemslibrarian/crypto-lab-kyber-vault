@@ -14,6 +14,8 @@ See **Parameter sets → Using ML-KEM in a protocol** in the demo. This is produ
 
 `kyber-vault` is a browser demo of final FIPS 203 ML-KEM, the NIST standard derived from CRYSTALS-Kyber. It includes ML-KEM-512, ML-KEM-768, and ML-KEM-1024 flows from key generation through encapsulation and decapsulation. It also demonstrates a hybrid construction using ML-KEM + HKDF-SHA256 + AES-256-GCM for authenticated message encryption. The core problem solved here is quantum-resistant key establishment so two parties can derive a shared secret over an untrusted network. This is post-quantum asymmetric cryptography (a KEM), with an additional symmetric authenticated-encryption layer in the hybrid path.
 
+The last tab, **Challenge**, lets students write a key-mismatch attack in Python against a toy ML-KEM server that reuses its key without the re-encryption check, and then run the same program against the two fixed servers (see section 9).
+
 ## 2. When to Use It
 
 - Use ML-KEM when designing new systems that need long-term confidentiality against harvest-now-decrypt-later threats, because it provides post-quantum key establishment.
@@ -31,6 +33,7 @@ The cryptographic flow and the visual primers have a deliberate boundary:
 
 - KeyGen, Encaps, and Decaps call the real FIPS 203 implementation and are checked against pinned NIST ACVP vectors.
 - The scalar LWE primer uses a 4×4 matrix over q=17 with CBD η=2 so learners can see why noise defeats exact linear algebra. It is not ML-KEM's module lattice.
+- The Challenge tab attacks a toy K-PKE written for it (128 coefficients, k = 1, schoolbook multiplication). It never runs the real ML-KEM of the other tabs.
 - The NTT primer performs an 8-point cyclic transform in `Z_3329[X]/(X^8-1)`. FIPS 203 instead uses a specialized incomplete transform for the negacyclic ring `Z_3329[X]/(X^256+1)`, including base-case multiplication of coefficient pairs. The primer is not an implementation of FIPS 203 Algorithms 9–11.
 
 ## 4. How to Run Locally
@@ -60,10 +63,16 @@ gh run list --repo systemslibrarian/crypto-lab-kyber-vault --workflow deploy.yml
 The redundant `gh-pages` publisher was removed because its transitive `braces`
 dependency has an unpatched advisory. The audit gate remains unchanged.
 
-The production page enforces a strict Content Security Policy, contains no
-inline scripts or styles, and makes no third-party runtime requests. A
-Playwright security gate fails on CSP violations, browser errors, or any
-off-origin request.
+The production page enforces a Content Security Policy that names no other
+host, and makes no third-party runtime requests. Its HTML has no inline scripts
+or styles; the only inline script is the one in the sandboxed frame that the
+Challenge creates to run Python. The policy was stricter before the Python Challenge. So that student
+Python runs inside the page, `script-src` now also allows `'unsafe-inline'`,
+`'wasm-unsafe-eval'` and `blob:`, `connect-src` allows `'self'` (it was
+`'none'`), and `worker-src` allows `'self'` and `blob:` (it was `'none'`). It
+still forbids `'unsafe-eval'` and every request to another site. A Playwright
+security gate checks this exact policy and fails on CSP violations, browser
+errors, or any off-origin request, also while student Python runs.
 
 The ML-KEM implementation is exactly pinned to `@noble/post-quantum@0.7.1`;
 the production UI derives both that version and its npm integrity receipt from
@@ -152,6 +161,77 @@ Generate the current dependency inventory locally with:
 npm run sbom
 ```
 
+## 9. Challenge: recover a reused toy ML-KEM key
+
+The last tab, **Challenge**, is the next step after the KEM stepper. Students write the attack
+themselves in Python, inside the page, and measure how often it works. Python runs in the browser
+(Pyodide); it loads only on the first Run.
+
+**What the program receives.** `recover(oracle)` gets `oracle.check(ciphertext, key)`: it sends a
+ciphertext of 224 bytes and a guess of the key (32 bytes) to a toy server, which answers only
+`True` (its own decapsulated key equals the guess) or `False`. `oracle.check_many(pairs)` sends a
+list of at most 128 such pairs in one call and returns one answer for each, in order; each pair
+counts as one check. `oracle.info()` returns the server's public key (224 bytes), free, up to 8
+times. One game allows 512 key checks.
+
+**The toy server.** A K-PKE with the structure of FIPS 203, written for this Challenge in
+`src/crypto/toy-kpke.ts`: 128 coefficients instead of 256, one polynomial instead of a vector
+(k = 1), schoolbook multiplication instead of the NTT, A sampled in coefficient form; q = 3329,
+eta = 2, du = 10, dv = 4, and SHA3-512, SHA3-256, SHAKE256 and SHAKE128 from the lab's own hash
+dependency. The server keeps one key pair for the whole game. Three servers answer:
+
+1. *Key reuse without the transform*: bare K-PKE decryption, K = SHA3-256(m′).
+2. *Re-encryption check, explicit rejection*: FIPS 203 decapsulation, but a ciphertext that fails
+   the re-encryption check gets no key.
+3. *Implicit rejection, as in ML-KEM*: a ciphertext that fails the check gets J(z ‖ c).
+
+**What it must return.** A list of 128 whole numbers from −2 to 2: the secret s, coefficient 0
+first. A game is won when all 128 are right. In exercises 2 and 3 a win can only be luck, and the
+result says so. A wrong request, more than 512 checks, more than 128 pairs in one call, a wrong
+return type or a timeout is an error, never a win.
+
+**Predicted results.** The worked attack sends u = 208 (a constant polynomial) and one value of v
+at coefficient j, so that only bit j of m′ depends on s_j; it then asks whether that bit is 1, for
+all 128 coefficients in one call of `check_many`. It wins every game against the first server,
+with three calls, 296 checks on average and at most 384. Against both fixed servers it wins no
+game: every crafted ciphertext fails the re-encryption check, so every answer is `False`. The
+starter and the control (the same attack with u = 0, so that s never enters the decryption) win
+only by chance, (6/16)^128 ≈ 3 × 10^−55 per game. The result is about this toy; real ML-KEM never
+reuses a key without its re-encryption check.
+
+**Why 128 coefficients.** Finding s from the public key t = A·s + e alone is a lattice problem,
+and a program that solves it wins all three exercises without one key check. With 64
+coefficients this was easy: a plain LLL reduction written in JavaScript, which student Python can
+start inside the page, found s in about 1.5 seconds and won 26 of 30 games across the three
+exercises. With 128 coefficients, LLL and BKZ with block sizes 20, 30 and 40 in the C library
+fplll did not find s; the longest try took 11 minutes for one key, far beyond the 4-second limit.
+
+**The security policy.** This lab's Content Security Policy was stricter before the Challenge. So
+that student Python runs inside the page, it now also allows WebAssembly (`'wasm-unsafe-eval'`),
+inline scripts and workers from `blob:` addresses, and requests to the page's own origin. It still
+blocks every request to another site, and it does not allow JavaScript's `eval`.
+
+**The kit.** "Download the Python kit" on the page gives the same game for a computer:
+`python/` in this folder (`run_game.py`, `oracle.py`, a starter, a worked solution, the toy K-PKE
+in `labkit/toy_kpke.py`, a fixture computed by an independent script and checked against the
+FIPS 202 example digests, and its tests).
+
+## 10. Build & Verify
+
+```bash
+npm ci
+npm test                          # the Python kit tests, then the unit tests
+npm run build
+npm run test:a11y                 # every Playwright spec, including e2e/challenge.spec.ts
+npm run test:challenge-mutations  # every deliberate mistake in the Challenge rules must be caught
+```
+
+`npm test` runs 15 kit tests (`python/tests`) and 69 unit tests in 10 files, 11 of them for the
+Challenge (`src/__tests__/key-mismatch.test.ts`). `npm run test:a11y` runs 39 browser tests in
+12 files, 19 of them in `e2e/challenge.spec.ts`. `npm run test:challenge-mutations` applies 60
+deliberate mistakes to the game and to the toy K-PKE, one at a time, and each must be caught by
+the test named for it; the result is kept in `mutation-evidence-challenge.json`.
+
 ## Further reading
 
 The visible reading section sits outside `<main>`, before the footer. Its HTML,
@@ -165,6 +245,10 @@ on **21 December 2026 UTC**.
 - **SHA-3 and SHAKE building blocks.** National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, National Institute of Standards and Technology (U.S.), 2015. [doi:10.6028/NIST.FIPS.202](https://doi.org/10.6028/NIST.FIPS.202). Defines the SHA-3 and SHAKE functions referenced by ML-KEM.
 - **HKDF for the teaching KEM–DEM wrapper.** H. Krawczyk, P. Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, RFC Editor, 2010. [doi:10.17487/RFC5869](https://doi.org/10.17487/RFC5869). Defines the extract-and-expand derivation used after encapsulation in this lab’s teaching KEM–DEM message path. This wrapper is separate from the FIPS 203 ML-KEM algorithm and does not establish compatibility with a complete messaging protocol.
 - **GCM for the teaching message wrapper.** Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007. [doi:10.6028/NIST.SP.800-38D](https://doi.org/10.6028/NIST.SP.800-38D). The authenticated-encryption mode for the message encrypted under the derived key. Its nonce, associated-data and tag requirements belong to the DEM layer, separately from ML-KEM encapsulation and decapsulation.
+- **Key-mismatch attacks on lattice KEMs.** Yue Qin, Chi Cheng, Xiaohan Zhang, Yanbin Pan, Lei Hu, Jintai Ding. A Systematic Approach and Analysis of Key Mismatch Attacks on Lattice-Based NIST Candidate KEMs. ASIACRYPT 2021, Lecture Notes in Computer Science, Springer, 2021, pp. 92–121. [doi:10.1007/978-3-030-92068-5_4](https://doi.org/10.1007/978-3-030-92068-5_4). Measures a key-mismatch attack by the number of queries it needs, and finds lower bounds on the average number of queries against lattice-based NIST candidate KEMs. The Challenge’s attack is a simple attack of this kind on a toy server.
+- **Mismatch attacks on Kyber’s inner encryption.** Qian Guo, Erik Mårtensson, Adrian Åström. The Perils of Limited Key Reuse: Adaptive and Parallel Mismatch Attacks with Post-processing Against Kyber. IACR Communications in Cryptology, vol. 1, no. 3, 2024. [doi:10.62056/a3n5qj888](https://doi.org/10.62056/a3n5qj888). Studies Kyber.CPAPKE, the encryption scheme inside Kyber, under key-mismatch queries, and concludes that key reuse in Kyber.CPAPKE must be strictly prohibited.
+- **The Fujisaki–Okamoto transform.** Dennis Hofheinz, Kathrin Hövelmanns, Eike Kiltz. A Modular Analysis of the Fujisaki-Okamoto Transformation. TCC 2017, Lecture Notes in Computer Science, Springer, 2017, pp. 341–371. [doi:10.1007/978-3-319-70500-2_12](https://doi.org/10.1007/978-3-319-70500-2_12). A modular set of transformations that turn a weakly secure public-key encryption scheme into one that is secure against chosen-ciphertext attacks in the random oracle model, also when decryption can fail.
+- **Explicit or implicit rejection.** Kathrin Hövelmanns, Mikhail Kudinov. Treating Dishonest Ciphertexts in Post-quantum KEMs – Explicit vs. Implicit Rejection in the FO Transform. PQCrypto 2025, Lecture Notes in Computer Science, Springer, 2025, pp. 325–350. [doi:10.1007/978-3-031-86602-9_12](https://doi.org/10.1007/978-3-031-86602-9_12). Compares the two ways a Fujisaki–Okamoto KEM can refuse a dishonest ciphertext, a failure symbol or a pseudo-random key, and shows that in the classical random oracle model explicit rejection is not less secure than implicit rejection, up to a rare edge case.
 
 <!-- END GENERATED FURTHER READING -->
 
@@ -172,6 +256,6 @@ The [verification record](docs/doi-verification.json) preserves the publisher
 metadata. This bibliographic update does not complete the full literature/Accuracy
 rollout pass or change the scientific standards-review date.
 
-## 9. Part of the Crypto-Lab Suite
+## 11. Part of the Crypto-Lab Suite
 
 This demo is part of the broader Crypto-Lab collection at https://systemslibrarian.github.io/crypto-lab/.

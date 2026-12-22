@@ -40,7 +40,7 @@ import {
   randomSmallPoly,
 } from './crypto/ntt';
 
-type TabId = 'encaps' | 'lattice' | 'params' | 'compare' | 'how';
+type TabId = 'encaps' | 'lattice' | 'params' | 'compare' | 'how' | 'challenge';
 
 const app = document.querySelector<HTMLDivElement>('#app');
 if (!app) {
@@ -62,7 +62,44 @@ const TABS: { id: TabId; label: string }[] = [
   { id: 'params', label: 'Parameter sets' },
   { id: 'compare', label: 'vs X25519 / RSA' },
   { id: 'how', label: 'How LWE works' },
+  { id: 'challenge', label: 'Challenge' },
 ];
+
+/**
+ * The Challenge tab's panel is built once and never drawn again, so a student's program and
+ * results survive every render of the exhibits. Each render puts this same element back as the
+ * last panel of the freshly drawn page. The panel's code arrives in its own chunk the first time
+ * the tab opens; Python itself loads only on the first Run.
+ */
+const challengePanel = document.createElement('section');
+challengePanel.id = 'panel-challenge';
+challengePanel.className = 'panel challenge-shell';
+challengePanel.setAttribute('role', 'tabpanel');
+challengePanel.setAttribute('aria-labelledby', 'tab-challenge');
+const challengeRoot = document.createElement('div');
+challengeRoot.id = 'challenge';
+challengePanel.append(challengeRoot);
+
+/** Settles when the Challenge stands on the page, or when its message says why it does not. */
+let challengeMounted: Promise<void> | null = null;
+
+function ensureChallenge(): Promise<void> {
+  challengeMounted ??= import('./student-challenge').then(
+    ({ mountKyberVaultChallenge }) => {
+      mountKyberVaultChallenge(challengeRoot);
+    },
+    (cause: unknown) => {
+      // Never leave the tab empty: say what happened and what to do.
+      challengeRoot.innerHTML =
+        '<p class="challenge-load-error" role="alert">The Challenge could not be loaded. Check your connection, then reload this page.</p>';
+      console.error(cause);
+    },
+  );
+  return challengeMounted;
+}
+
+/** Old names of the Challenge link; each one opens the Challenge tab. */
+const CHALLENGE_HASHES = ['#challenge', '#student-adversary', '#attack-challenge'];
 
 // When a tab is changed via keyboard, move focus to it after the next render.
 let pendingTabFocus = false;
@@ -395,6 +432,7 @@ function refreshHybridRecord(): void {
 }
 
 function render(): void {
+  const keep = rememberChallengeFocus();
   const params = ML_KEM_PARAMS[state.variant];
   const stepDescriptions = [
     '1. KeyGen (Bob) - Bob creates ML-KEM keypair.',
@@ -416,6 +454,7 @@ function render(): void {
         <p class="cl-hero-why-text">Quantum computers exist today. A fault-tolerant machine can still be too small or slow for Q-Day, when it could compromise an exchange like X25519 at real key sizes. ML-KEM is NIST's standardized lattice-based replacement, chosen to keep shared secrets safe against quantum attackers.</p>
       </aside>
     </header>
+    <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
 
     <nav class="tabs" role="tablist" aria-label="Demo sections">
       ${TABS.map(
@@ -755,7 +794,7 @@ function render(): void {
           </div>
           <div>
             <dt>Network boundary</dt>
-            <dd>Cryptographic operations happen locally. CSP <code>connect-src 'none'</code> blocks runtime network requests; generated keys remain in this page's JavaScript memory.</dd>
+            <dd>Cryptographic operations happen locally. CSP <code>connect-src 'self'</code> lets the page fetch only its own files, such as the Python runtime of the Challenge, and blocks requests to every other site; generated keys remain in this page's JavaScript memory.</dd>
           </div>
         </dl>
         <div class="assurance-limits" aria-label="Implementation assurance limits">
@@ -898,6 +937,7 @@ function render(): void {
     </section>
   </main>
   `;
+  placeChallengePanel(keep);
 
   const textarea = appRoot.querySelector<HTMLTextAreaElement>('#hybrid-message');
   if (textarea) {
@@ -913,8 +953,7 @@ function render(): void {
 
   appRoot.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach((button) => {
     button.addEventListener('click', () => {
-      state.activeTab = button.dataset.tab as TabId;
-      render();
+      openTab(button.dataset.tab as TabId);
     });
   });
 
@@ -936,9 +975,8 @@ function render(): void {
         return;
       }
       event.preventDefault();
-      state.activeTab = TABS[nextIndex].id;
       pendingTabFocus = true;
-      render();
+      openTab(TABS[nextIndex].id);
     });
   }
 
@@ -1224,4 +1262,82 @@ function render(): void {
   }
 }
 
-render();
+interface ChallengeFocus {
+  readonly element: HTMLElement;
+  readonly selection: readonly [number, number, 'forward' | 'backward' | 'none'] | null;
+  readonly scrollTop: number;
+}
+
+/** A render replaces the page around the Challenge. Remember where the student was typing. */
+function rememberChallengeFocus(): ChallengeFocus | null {
+  const element = document.activeElement;
+  if (!(element instanceof HTMLElement) || !challengePanel.contains(element)) return null;
+  const field = element instanceof HTMLTextAreaElement || element instanceof HTMLInputElement ? element : null;
+  let selection: ChallengeFocus['selection'] = null;
+  try {
+    if (field && field.selectionStart !== null && field.selectionEnd !== null) {
+      selection = [field.selectionStart, field.selectionEnd, field.selectionDirection ?? 'none'];
+    }
+  } catch {
+    // Number inputs have no text selection.
+  }
+  return { element, selection, scrollTop: element.scrollTop };
+}
+
+/** Put the one Challenge panel back as the last tab panel, and give the student's focus back. */
+function placeChallengePanel(keep: ChallengeFocus | null): void {
+  const open = state.activeTab === 'challenge';
+  appRoot.querySelector('main')?.append(challengePanel);
+  challengePanel.hidden = !open;
+  challengePanel.classList.toggle('visible', open);
+  if (open) void ensureChallenge();
+  if (keep && keep.element.isConnected) {
+    keep.element.focus({ preventScroll: true });
+    keep.element.scrollTop = keep.scrollTop;
+    if (keep.selection && (keep.element instanceof HTMLTextAreaElement || keep.element instanceof HTMLInputElement)) {
+      try {
+        keep.element.setSelectionRange(...keep.selection);
+      } catch {
+        // Number inputs have no text selection.
+      }
+    }
+  }
+}
+
+/** Open a tab. Opening the Challenge puts #challenge in the address; any other tab takes it out. */
+function openTab(id: TabId): void {
+  state.activeTab = id;
+  if (id === 'challenge') {
+    if (location.hash !== '#challenge') history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
+  } else if (CHALLENGE_HASHES.includes(location.hash)) {
+    history.replaceState(null, '', `${location.pathname}${location.search}`);
+  }
+  render();
+}
+
+/**
+ * #challenge, the two older names for it, and shared programs (#share=...) open the Challenge tab,
+ * at page load and on every change of the address. The older names become #challenge.
+ */
+function openChallengeFromHash(): boolean {
+  const shared = location.hash.startsWith('#share=');
+  if (!shared && !CHALLENGE_HASHES.includes(location.hash)) return false;
+  if (!shared && location.hash !== '#challenge') {
+    history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
+  }
+  if (state.activeTab !== 'challenge') {
+    state.activeTab = 'challenge';
+    render();
+  }
+  // The panel has its final height only after its chunk has arrived, so scroll after that.
+  // A shared program scrolls its panel into view by itself.
+  if (!shared) {
+    void ensureChallenge().then(() => requestAnimationFrame(() => challengeRoot.scrollIntoView({ block: 'start' })));
+  }
+  return true;
+}
+
+if (!openChallengeFromHash()) render();
+window.addEventListener('hashchange', () => {
+  openChallengeFromHash();
+});

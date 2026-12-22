@@ -31,3 +31,4 @@ sbom.cdx.json
 *.njsproj
 *.sln
 *.sw?
+__pycache__/

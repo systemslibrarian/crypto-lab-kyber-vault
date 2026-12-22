@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { auditControlNames, formatControlNameFailures } from './control-names';
 import { expect, test } from '@playwright/test';
 
-const TAB_IDS = ['encaps', 'lattice', 'params', 'compare', 'how'] as const;
+const TAB_IDS = ['encaps', 'lattice', 'params', 'compare', 'how', 'challenge'] as const;
 
 test('every panel fits narrow, tablet, and wide viewports without page overflow', async ({ page }) => {
   for (const viewport of [
@@ -15,6 +15,7 @@ test('every panel fits narrow, tablet, and wide viewports without page overflow'
     for (const tab of TAB_IDS) {
       await page.locator(`#tab-${tab}`).click();
       await expect(page.locator(`#panel-${tab}`)).toBeVisible();
+      if (tab === 'challenge') await expect(page.locator('#challenge [data-challenge-part="title"]')).toBeVisible();
       const overflow = await page.evaluate(() =>
         Math.max(document.body.scrollWidth, document.documentElement.scrollWidth) - window.innerWidth,
       );
