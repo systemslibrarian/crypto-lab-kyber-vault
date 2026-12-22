@@ -14,5 +14,21 @@
     "catalogId": "CL11472",
     "checkedUtc": "2026-12-21",
     "note": "Defines the SHA-3 and SHAKE functions referenced by ML-KEM."
+  },
+  {
+    "label": "HKDF for the teaching KEM–DEM wrapper",
+    "citation": "H. Krawczyk, P. Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, RFC Editor, 2010.",
+    "doi": "10.17487/RFC5869",
+    "catalogId": "CL18604",
+    "checkedUtc": "2026-12-22",
+    "note": "Defines the extract-and-expand derivation used after encapsulation in this lab’s teaching KEM–DEM message path. This wrapper is separate from the FIPS 203 ML-KEM algorithm and does not establish compatibility with a complete messaging protocol."
+  },
+  {
+    "label": "GCM for the teaching message wrapper",
+    "citation": "Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007.",
+    "doi": "10.6028/NIST.SP.800-38D",
+    "catalogId": "CL11469",
+    "checkedUtc": "2026-12-22",
+    "note": "The authenticated-encryption mode for the message encrypted under the derived key. Its nonce, associated-data and tag requirements belong to the DEM layer, separately from ML-KEM encapsulation and decapsulation."
   }
 ]
