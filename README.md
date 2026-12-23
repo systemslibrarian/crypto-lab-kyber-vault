@@ -115,7 +115,10 @@ identities were checked on **21 December 2026 UTC**.
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **ML-KEM key establishment.** National Institute of Standards and Technology (US). Module-lattice-based key-encapsulation mechanism standard. FIPS 203, National Institute of Standards and Technology (U.S.), 2024. [doi:10.6028/NIST.FIPS.203](https://doi.org/10.6028/NIST.FIPS.203). Defines the ML-KEM algorithms and three standardized parameter sets used by the demo.
+- **Original Kyber paper.** Joppe W. Bos, Léo Ducas, Eike Kiltz, Tancrède Lepoint, Vadim Lyubashevsky, John M. Schanck, Peter Schwabe, Gregor Seiler, Damien Stehlé. CRYSTALS - Kyber: A CCA-Secure Module-Lattice-Based KEM. 2018 IEEE European Symposium on Security and Privacy (EuroS&P), IEEE, 2018, pp. 353–367. [doi:10.1109/eurosp.2018.00032](https://doi.org/10.1109/eurosp.2018.00032). The designers’ paper that introduced Kyber: a CPA-secure public-key encryption scheme based on Module-LWE, made into a CCA-secure KEM by a variant of the Fujisaki–Okamoto transform, the two layers that the How LWE works tab explains and the Challenge pulls apart. ML-KEM in FIPS 203 derives from this pre-standard Kyber with changed details, so the demo takes its parameters and encodings from the standard, not from this paper.
 - **SHA-3 and SHAKE building blocks.** National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, National Institute of Standards and Technology (U.S.), 2015. [doi:10.6028/NIST.FIPS.202](https://doi.org/10.6028/NIST.FIPS.202). Defines the SHA-3 and SHAKE functions referenced by ML-KEM.
 - **HKDF for the teaching KEM–DEM wrapper.** H. Krawczyk, P. Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, RFC Editor, 2010. [doi:10.17487/RFC5869](https://doi.org/10.17487/RFC5869). Defines the extract-and-expand derivation used after encapsulation in this lab’s teaching KEM–DEM message path. This wrapper is separate from the FIPS 203 ML-KEM algorithm and does not establish compatibility with a complete messaging protocol.
 - **GCM for the teaching message wrapper.** Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007. [doi:10.6028/NIST.SP.800-38D](https://doi.org/10.6028/NIST.SP.800-38D). The authenticated-encryption mode for the message encrypted under the derived key. Its nonce, associated-data and tag requirements belong to the DEM layer, separately from ML-KEM encapsulation and decapsulation.
@@ -123,6 +126,7 @@ identities were checked on **21 December 2026 UTC**.
 - **Mismatch attacks on Kyber’s inner encryption.** Qian Guo, Erik Mårtensson, Adrian Åström. The Perils of Limited Key Reuse: Adaptive and Parallel Mismatch Attacks with Post-processing Against Kyber. IACR Communications in Cryptology, vol. 1, no. 3, 2024. [doi:10.62056/a3n5qj888](https://doi.org/10.62056/a3n5qj888). Studies Kyber.CPAPKE, the encryption scheme inside Kyber, under key-mismatch queries, and concludes that key reuse in Kyber.CPAPKE must be strictly prohibited.
 - **The Fujisaki–Okamoto transform.** Dennis Hofheinz, Kathrin Hövelmanns, Eike Kiltz. A Modular Analysis of the Fujisaki-Okamoto Transformation. TCC 2017, Lecture Notes in Computer Science, Springer, 2017, pp. 341–371. [doi:10.1007/978-3-319-70500-2_12](https://doi.org/10.1007/978-3-319-70500-2_12). A modular set of transformations that turn a weakly secure public-key encryption scheme into one that is secure against chosen-ciphertext attacks in the random oracle model, also when decryption can fail.
 - **Explicit or implicit rejection.** Kathrin Hövelmanns, Mikhail Kudinov. Treating Dishonest Ciphertexts in Post-quantum KEMs – Explicit vs. Implicit Rejection in the FO Transform. PQCrypto 2025, Lecture Notes in Computer Science, Springer, 2025, pp. 325–350. [doi:10.1007/978-3-031-86602-9_12](https://doi.org/10.1007/978-3-031-86602-9_12). Compares the two ways a Fujisaki–Okamoto KEM can refuse a dishonest ciphertext, a failure symbol or a pseudo-random key, and shows that in the classical random oracle model explicit rejection is not less secure than implicit rejection, up to a rare edge case.
+- **Side-channel attack on the re-encryption check.** Rei Ueno, Keita Xagawa, Yutaro Tanaka, Akira Ito, Junko Takahashi, Naofumi Homma. Curse of Re-encryption: A Generic Power/EM Analysis on Post-Quantum KEMs. IACR Transactions on Cryptographic Hardware and Embedded Systems, vol. 2022, no. 1, 2021, pp. 296–322. [doi:10.46586/tches.v2022.i1.296-322](https://doi.org/10.46586/tches.v2022.i1.296-322). Turns power or EM leakage from the pseudorandom function or generator run during re-encryption in decapsulation into a plaintext-checking oracle, which gives full key recovery wherever an active attack on the inner public-key encryption is known; Kyber is among the KEMs it is applied to. On a leaky device, the re-encryption check that stops the Challenge’s program can hand back the same kind of yes/no oracle; this browser demo measures no power or EM.
 
 <!-- END GENERATED FURTHER READING -->
 
@@ -132,11 +136,15 @@ literature/Accuracy rollout pass or change the scientific standards-review date.
 
 ## Related Demos
 
-- [crypto-lab-kyberslash](https://systemslibrarian.github.io/crypto-lab-kyberslash/)
-- [crypto-lab-hybrid-wire](https://systemslibrarian.github.io/crypto-lab-hybrid-wire/)
-- [crypto-lab-pq-tls-handshake](https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/)
-- [crypto-lab-hqc-vault](https://systemslibrarian.github.io/crypto-lab-hqc-vault/)
-- [crypto-lab-mceliece-gate](https://systemslibrarian.github.io/crypto-lab-mceliece-gate/)
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [KyberSlash](https://systemslibrarian.github.io/crypto-lab-kyberslash/)
+- [Hybrid Wire](https://systemslibrarian.github.io/crypto-lab-hybrid-wire/)
+- [PQ TLS Handshake](https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/)
+- [HQC Vault](https://systemslibrarian.github.io/crypto-lab-hqc-vault/)
+- [McEliece Gate](https://systemslibrarian.github.io/crypto-lab-mceliece-gate/)
+
+<!-- END GENERATED RELATED DEMOS -->
 
 ## License
 

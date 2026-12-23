@@ -161,6 +161,53 @@
       "catalogId": "CL7436",
       "checkedUtc": "2026-12-22",
       "note": "Added with the Challenge. Title, authors, venue, year and DOI matched at OpenAlex on 2026-12-22; the abstract was read."
+    },
+    {
+      "doi": "10.1109/eurosp.2018.00032",
+      "openalexDoi": "10.1109/eurosp.2018.00032",
+      "title": "CRYSTALS - Kyber: A CCA-Secure Module-Lattice-Based KEM",
+      "authors": [
+        "Joppe W. Bos",
+        "Léo Ducas",
+        "Eike Kiltz",
+        "Tancrède Lepoint",
+        "Vadim Lyubashevsky",
+        "John M. Schanck",
+        "Peter Schwabe",
+        "Gregor Seiler",
+        "Damien Stehlé"
+      ],
+      "year": 2018,
+      "venue": "IEEE European Symposium on Security and Privacy",
+      "publisher": "Institute of Electrical and Electronics Engineers",
+      "pages": "353–367",
+      "citation": "Joppe W. Bos, Léo Ducas, Eike Kiltz, Tancrède Lepoint, Vadim Lyubashevsky, John M. Schanck, Peter Schwabe, Gregor Seiler, Damien Stehlé. CRYSTALS - Kyber: A CCA-Secure Module-Lattice-Based KEM. 2018 IEEE European Symposium on Security and Privacy (EuroS&P), IEEE, 2018, pp. 353–367.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/eurosp.2018.00032",
+      "catalogId": "CL233",
+      "checkedUtc": "2026-12-23",
+      "note": "Added in the research-paper pass. Title, authors, venue, year and DOI matched at OpenAlex on 2026-12-23; the abstract was read. The Master Catalog row CL233 is the IACR ePrint version of the same paper (2017, no DOI): its title and first author match, and this record uses the DOI of the published EuroS&P paper, dated 2018 by OpenAlex."
+    },
+    {
+      "doi": "10.46586/tches.v2022.i1.296-322",
+      "openalexDoi": "10.46586/tches.v2022.i1.296-322",
+      "title": "Curse of Re-encryption: A Generic Power/EM Analysis on Post-Quantum KEMs",
+      "authors": [
+        "Rei Ueno",
+        "Keita Xagawa",
+        "Yutaro Tanaka",
+        "Akira Ito",
+        "Junko Takahashi",
+        "Naofumi Homma"
+      ],
+      "year": 2021,
+      "venue": "IACR Transactions on Cryptographic Hardware and Embedded Systems",
+      "publisher": "International Association for Cryptologic Research",
+      "pages": "296–322",
+      "citation": "Rei Ueno, Keita Xagawa, Yutaro Tanaka, Akira Ito, Junko Takahashi, Naofumi Homma. Curse of Re-encryption: A Generic Power/EM Analysis on Post-Quantum KEMs. IACR Transactions on Cryptographic Hardware and Embedded Systems, vol. 2022, no. 1, 2021, pp. 296–322.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tches.v2022.i1.296-322",
+      "catalogId": "EP2021-0849",
+      "checkedUtc": "2026-12-23",
+      "note": "Added in the research-paper pass. Title, authors, venue, year and DOI matched at OpenAlex and the Master Catalog row on 2026-12-23; the abstract was read. OpenAlex dates it 2021-11-19; the DOI names the journal issue 2022(1)."
     }
   ],
   "catalogSelection": {

@@ -1,0 +1,7 @@
+[
+  { "id": "kyberslash", "title": "KyberSlash" },
+  { "id": "hybrid-wire", "title": "Hybrid Wire" },
+  { "id": "pq-tls-handshake", "title": "PQ TLS Handshake" },
+  { "id": "hqc-vault", "title": "HQC Vault" },
+  { "id": "mceliece-gate", "title": "McEliece Gate" }
+]
