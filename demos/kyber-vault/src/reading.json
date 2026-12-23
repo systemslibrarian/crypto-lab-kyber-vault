@@ -77,6 +77,6 @@
     "doi": "10.46586/tches.v2022.i1.296-322",
     "catalogId": "EP2021-0849",
     "checkedUtc": "2026-12-23",
-    "note": "Turns power or EM leakage from the pseudorandom function or generator run during re-encryption in decapsulation into a plaintext-checking oracle, which gives full key recovery wherever an active attack on the inner public-key encryption is known; Kyber is among the KEMs it is applied to. On a leaky device, the re-encryption check that stops the Challenge’s program can hand back the same kind of yes/no oracle; this browser demo measures no power or EM."
+    "note": "Turns power or EM leakage from the pseudorandom function or generator run during re-encryption in decapsulation into a plaintext-checking oracle, which gives full key recovery of various KEMs when an active attack on the inner public-key encryption is known; Kyber is among the KEMs it is applied to. On a leaky device, the re-encryption check that stops the Challenge’s program can hand back the same kind of yes/no oracle; this browser demo measures no power or EM."
   }
 ]
