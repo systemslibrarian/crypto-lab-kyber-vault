@@ -456,10 +456,10 @@ function render(): void {
     </header>
     <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
 
-    <nav class="tabs" role="tablist" aria-label="Demo sections">
+    <nav class="exhibit-strip" role="tablist" aria-label="Demo sections">
       ${TABS.map(
-        (tab) =>
-          `<button class="tab ${state.activeTab === tab.id ? 'active' : ''}" data-tab="${tab.id}" role="tab" aria-selected="${state.activeTab === tab.id}" aria-controls="panel-${tab.id}" id="tab-${tab.id}" tabindex="${state.activeTab === tab.id ? '0' : '-1'}">${tab.label}</button>`,
+        (tab, index) =>
+          `<button class="exhibit-strip-item" data-tab="${tab.id}" role="tab" aria-selected="${state.activeTab === tab.id}" aria-controls="panel-${tab.id}" id="tab-${tab.id}" tabindex="${state.activeTab === tab.id ? '0' : '-1'}"><span class="exhibit-strip-num" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span> ${tab.label}</button>`,
       ).join('')}
     </nav>
 
@@ -953,12 +953,15 @@ function render(): void {
 
   appRoot.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach((button) => {
     button.addEventListener('click', () => {
-      openTab(button.dataset.tab as TabId);
+      const id = button.dataset.tab as TabId;
+      openTab(id);
+      // A click shows the panel with its top just under the sticky top bar (the panel's scroll-margin-top).
+      appRoot.querySelector<HTMLElement>(`#panel-${id}`)?.scrollIntoView({ block: 'start' });
     });
   });
 
   // ARIA tablist keyboard support: Arrow keys, Home, and End move between tabs.
-  const tablist = appRoot.querySelector<HTMLElement>('.tabs');
+  const tablist = appRoot.querySelector<HTMLElement>('.exhibit-strip');
   if (tablist) {
     tablist.addEventListener('keydown', (event: KeyboardEvent) => {
       const currentIndex = TABS.findIndex((tab) => tab.id === state.activeTab);

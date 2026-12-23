@@ -67,7 +67,8 @@ test('reduced-motion mode collapses animation and transition durations', async (
 
 test('security, threat-model, and limitation documents are discoverable from the site', async ({ page }) => {
   await page.goto('.');
-  const assurance = page.locator('.footer-assurance');
+  // The assurance links sit in the scripture footer, above the verse.
+  const assurance = page.locator('.scripture-footer .footer-links');
   await expect(assurance.getByRole('link', { name: 'security policy' })).toHaveAttribute(
     'href',
     /SECURITY\.md$/,

@@ -76,7 +76,8 @@ test.describe('Kyber Vault Challenge', () => {
     await page.goto('.');
     const tabs = page.locator('[role="tablist"] [role="tab"]');
     await expect(tabs).toHaveCount(6);
-    await expect(tabs.last()).toHaveText('Challenge');
+    // The strip shows the number 06 in a span hidden from assistive technology: the tab's name is its title.
+    await expect(tabs.last()).toHaveAccessibleName('Challenge');
     await expect(tabs.last()).toHaveAttribute('aria-controls', 'panel-challenge');
     await expect(page.locator('#panel-challenge')).toHaveAttribute('aria-labelledby', 'tab-challenge');
     await expect(page.locator('#panel-challenge')).toBeHidden();

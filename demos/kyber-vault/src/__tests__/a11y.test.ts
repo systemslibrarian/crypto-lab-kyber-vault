@@ -13,9 +13,18 @@ describe('accessibility structure', () => {
     const tablist = document.querySelector('[role="tablist"]');
     expect(tablist).not.toBeNull();
     expect(tablist?.getAttribute('aria-label')).toBeTruthy();
-    // Five exhibits and the Challenge, which is the last tab.
-    expect(document.querySelectorAll('[role="tab"]').length).toBe(6);
-    expect(document.querySelectorAll('[role="tab"]')[5]?.textContent).toBe('Challenge');
+    // Five exhibits and the Challenge, which is the last tab. Each tab shows its number (01 to 06)
+    // in a span hidden from assistive technology, so its name is its title alone.
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+    expect(tabs.length).toBe(6);
+    const name = (tab: Element): string =>
+      Array.from(tab.childNodes)
+        .filter((node) => !(node instanceof Element && node.getAttribute('aria-hidden') === 'true'))
+        .map((node) => node.textContent ?? '')
+        .join('')
+        .trim();
+    expect(name(tabs[5]!)).toBe('Challenge');
+    expect(tabs.map((tab) => tab.querySelector('[aria-hidden="true"]')?.textContent)).toEqual(['01', '02', '03', '04', '05', '06']);
   });
 
   it('uses a roving tabindex: exactly one selected, focusable tab', () => {

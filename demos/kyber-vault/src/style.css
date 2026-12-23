@@ -1,23 +1,3 @@
-#further-reading {
-  max-width: 1168px;
-  margin: 2rem auto;
-  padding: 1.5rem;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background-color: var(--bg1);
-  color: var(--ink0);
-  line-height: 1.6;
-}
-#further-reading h2 { margin: 0; font-size: 1.35rem; }
-#further-reading p, #further-reading ul { margin-top: 0.75rem; }
-#further-reading ul { padding-left: 1.25rem; }
-#further-reading li + li { margin-top: 0.75rem; }
-#further-reading a { color: var(--accent); overflow-wrap: anywhere; }
-#further-reading a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-@media (max-width: 1200px) {
-  #further-reading { margin-left: 1rem; margin-right: 1rem; }
-}
-
 :root {
   --bg0: #06090f;
   --bg1: #0f1621;
@@ -257,15 +237,20 @@ code {
   word-break: break-all;
 }
 
-.shell {
+/* One content column for the app, Further reading, Related demos and the verse. */
+.page-column {
   width: min(1200px, 100% - 2.5rem);
-  margin: 2rem auto 3rem;
+  margin: 0 auto;
+}
+
+.shell {
+  margin: 0;
   display: grid;
   gap: 1.1rem;
   animation: fade-in 460ms ease;
 }
 
-.cl-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(1rem,4vw,3rem);flex-wrap:wrap;margin:clamp(1rem,3vw,2rem) 0 1.5rem;}
+.cl-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(1rem,4vw,3rem);flex-wrap:wrap;margin:clamp(1rem,3vw,2rem) 0 .4rem;padding:1.25rem 0 1.5rem;border-bottom:1px solid var(--line);}
 .cl-hero-main{flex:1 1 22rem;min-width:min(100%,20rem);}
 .cl-hero-title{margin:0;font-size:clamp(1.6rem,3.8vw,2.7rem);font-weight:700;line-height:1.1;letter-spacing:.01em;color:var(--ink0);}
 .cl-hero-sub{margin:.4rem 0 0;font-size:clamp(.9rem,1.6vw,1.05rem);letter-spacing:.01em;opacity:.85;color:var(--ink1);}
@@ -308,7 +293,6 @@ html[data-theme='light'] code {
   background: var(--bg2);
 }
 
-html[data-theme='light'] .tab,
 html[data-theme='light'] .pill,
 html[data-theme='light'] button {
   background: var(--bg1);
@@ -388,7 +372,6 @@ html[data-theme='light'] blockquote {
 
 /* Solid accent + white label keeps the active tab/pill above WCAG AA in light mode
    (the dark→light-teal gradient drops near-black text below 4.5:1 at its dark end). */
-html[data-theme='light'] .tab.active,
 html[data-theme='light'] .pill.active {
   background: var(--accent);
   color: #ffffff;
@@ -429,14 +412,63 @@ h3 {
   color: var(--ink1);
 }
 
-.tabs {
+/* The exhibit strip: the tab list, one row of equal cells on a desktop, two columns on a phone.
+   --strip-line is the cell boundary. --line-control reaches only 2.4:1 against the accent-tinted page
+   behind the strip, so the strip uses --ink2: 4.4:1 or more against that page, 6:1 against a cell,
+   hovered or not. */
+.exhibit-strip { --strip-line: var(--ink2); margin: 1.25rem 0; }
+.exhibit-strip > ol,
+.exhibit-strip[role="tablist"] {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.exhibit-strip > ol { margin: 0; }
+.exhibit-strip > ol > li { display: flex; }
+.exhibit-strip-item {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  padding: 0.25rem;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: .65rem .7rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  box-shadow: inset 1px 1px 0 var(--strip-line);
+  background: var(--bg1);
+  color: var(--ink0);
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--ink1); font-size: .68rem; letter-spacing: .08em; }
+/* The lab's button rules lift a hovered button and colour its border; a strip cell keeps still. */
+.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--bg1)); border-bottom-color: transparent; transform: none; }
+.exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.exhibit-strip-item[aria-selected="true"],
+.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
+.exhibit-strip-item[aria-selected="true"] .exhibit-strip-num { color: var(--accent); }
+@media (max-width: 760px) {
+  .exhibit-strip > ol,
+  .exhibit-strip[role="tablist"] { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last cell takes the whole row. */
+  .exhibit-strip > ol > li:last-child:nth-child(odd),
+  .exhibit-strip[role="tablist"] > .exhibit-strip-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 
-.tab,
 .pill,
 button {
   border-radius: 999px;
@@ -450,7 +482,6 @@ button {
 }
 
 button:hover,
-.tab:hover,
 .pill:hover {
   border-color: var(--accent);
   transform: translateY(-1px);
@@ -463,7 +494,6 @@ button:disabled {
 
 /* --- Focus-visible for keyboard accessibility --- */
 button:focus-visible,
-.tab:focus-visible,
 .pill:focus-visible,
 textarea:focus-visible,
 .clickable:focus-visible {
@@ -471,7 +501,6 @@ textarea:focus-visible,
   outline-offset: 2px;
 }
 
-.tab.active,
 .pill.active {
   color: #062117;
   background: linear-gradient(145deg, var(--accent), #89ffd8);
@@ -482,6 +511,8 @@ textarea:focus-visible,
   display: none;
   gap: 0.95rem;
   min-width: 0;
+  /* A tab click scrolls its panel's top just under the sticky top bar. */
+  scroll-margin-top: 5rem;
 }
 
 .panel.visible {
@@ -1411,9 +1442,8 @@ abbr[title] {
 }
 
 @media (max-width: 900px) {
-  .shell {
+  .page-column {
     width: min(1200px, calc(100% - 1rem));
-    margin: 0.7rem auto 2.1rem;
     padding: 0 env(safe-area-inset-right, 0) 0 env(safe-area-inset-left, 0);
   }
 
@@ -1427,15 +1457,6 @@ abbr[title] {
 
   .benchmark-environment {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .tabs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .tab {
-    text-align: center;
   }
 
   /* Responsive table wrapper */
@@ -1459,10 +1480,6 @@ abbr[title] {
     overflow-wrap: break-word;
   }
 
-  .cl-hero {
-    padding: 1rem;
-  }
-
   .card {
     padding: 0.8rem;
   }
@@ -1482,16 +1499,10 @@ abbr[title] {
     grid-template-columns: 1fr;
   }
 
-  .shell {
+  .page-column {
     width: calc(100% - 0.5rem);
-    margin: 0.4rem auto 1.2rem;
   }
 
-  .tabs {
-    grid-template-columns: 1fr;
-  }
-
-  .tab,
   .pill,
   button {
     font-size: 0.82rem;
@@ -1521,7 +1532,6 @@ abbr[title] {
     min-height: 44px;
   }
 
-  .tab,
   .pill,
   button {
     min-height: 44px;
@@ -1535,30 +1545,52 @@ abbr[title] {
   }
 }
 
-/* --- Scripture footer --- */
-.site-footer {
-  text-align: center;
-  padding: 1.5rem;
-  margin-top: 2rem;
+/* --- The end of the page: Further reading, Related demos and the verse, after <main> in .page-column --- */
+#further-reading,
+.related-demos,
+.scripture-footer { box-sizing: border-box; }
+#further-reading {
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg1);
+  color: var(--ink0);
+}
+#further-reading h2,
+.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
+#further-reading > p { margin: 0 0 .85rem; color: var(--ink1); line-height: 1.55; }
+#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
+#further-reading a { color: var(--accent); }
+#further-reading a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.related-demos { margin: 0 0 1.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.related-demos a {
+  display: inline-block;
+  padding: .4rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--accent);
+  text-decoration: none;
+}
+.related-demos a:hover,
+.related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
+.scripture-footer {
+  margin: 0;
+  padding: 1.25rem 0 2.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink1);
   font-family: var(--serif);
   font-style: italic;
   font-size: 0.85rem;
-  color: var(--ink2);
+  text-align: center;
 }
-
-.footer-assurance {
-  font-family: var(--sans);
-  font-style: normal;
-}
-
-.footer-assurance a,
-.footer-related a {
-  color: var(--accent);
-  text-underline-offset: 0.18em;
-}
-
-.footer-scripture {
-  margin-bottom: 0;
+.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
+.footer-links { font-family: var(--sans); font-style: normal; }
+.footer-links a { color: var(--accent); text-underline-offset: 0.18em; }
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem .9rem .85rem; }
 }
 
 /* Respect reduced motion preference */
@@ -1586,7 +1618,6 @@ abbr[title] {
     border-color: CanvasText;
   }
 
-  .tab.active,
   .pill.active,
   .selected-parameter,
   .standard-status,
@@ -1595,8 +1626,15 @@ abbr[title] {
     border: 2px solid Highlight;
   }
 
+  .exhibit-strip-item {
+    border: 1px solid CanvasText;
+  }
+
+  .exhibit-strip-item[aria-selected="true"] {
+    border: 2px solid Highlight;
+  }
+
   button:focus-visible,
-  .tab:focus-visible,
   .pill:focus-visible,
   textarea:focus-visible,
   .clickable:focus-visible,
