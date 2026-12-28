@@ -226,7 +226,7 @@ npm run test:a11y                 # every Playwright spec, including e2e/challen
 npm run test:challenge-mutations  # every deliberate mistake in the Challenge rules must be caught
 ```
 
-`npm test` runs 15 kit tests (`python/tests`) and 69 unit tests in 10 files, 11 of them for the
+`npm test` runs 22 kit tests (`python/tests`) and 69 unit tests in 10 files, 11 of them for the
 Challenge (`src/__tests__/key-mismatch.test.ts`). `npm run test:a11y` runs 40 browser tests in
 12 files, 20 of them in `e2e/challenge.spec.ts`. `npm run test:challenge-mutations` applies 60
 deliberate mistakes to the game and to the toy K-PKE, one at a time, and each must be caught by
