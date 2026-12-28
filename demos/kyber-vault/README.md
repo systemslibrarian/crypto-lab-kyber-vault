@@ -227,8 +227,8 @@ npm run test:challenge-mutations  # every deliberate mistake in the Challenge ru
 ```
 
 `npm test` runs 15 kit tests (`python/tests`) and 69 unit tests in 10 files, 11 of them for the
-Challenge (`src/__tests__/key-mismatch.test.ts`). `npm run test:a11y` runs 39 browser tests in
-12 files, 19 of them in `e2e/challenge.spec.ts`. `npm run test:challenge-mutations` applies 60
+Challenge (`src/__tests__/key-mismatch.test.ts`). `npm run test:a11y` runs 40 browser tests in
+12 files, 20 of them in `e2e/challenge.spec.ts`. `npm run test:challenge-mutations` applies 60
 deliberate mistakes to the game and to the toy K-PKE, one at a time, and each must be caught by
 the test named for it; the result is kept in `mutation-evidence-challenge.json`.
 
@@ -269,6 +269,7 @@ rollout pass or change the scientific standards-review date.
 - [PQ TLS Handshake](https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/)
 - [HQC Vault](https://systemslibrarian.github.io/crypto-lab-hqc-vault/)
 - [McEliece Gate](https://systemslibrarian.github.io/crypto-lab-mceliece-gate/)
+- [KEM Trap](https://systemslibrarian.github.io/crypto-lab-kem-trap/)
 
 <!-- END GENERATED RELATED DEMOS -->
 

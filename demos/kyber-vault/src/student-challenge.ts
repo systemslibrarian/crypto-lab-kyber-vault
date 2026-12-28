@@ -119,6 +119,7 @@ export const implicitRejection = exercise('implicit-rejection', {
     notes: [SAME_PROGRAM],
     links: [
       { href: 'https://doi.org/10.1007/978-3-031-86602-9_12', label: 'Hövelmanns and Kudinov (PQCrypto 2025): explicit or implicit rejection' },
+      { href: 'https://systemslibrarian.github.io/crypto-lab-kem-trap/', label: 'KEM Trap: what goes wrong when the calling code trusts the 32 bytes' },
       { href: 'https://doi.org/10.6028/NIST.FIPS.203', label: 'FIPS 203: the ML-KEM standard' },
     ],
   },

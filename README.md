@@ -143,6 +143,7 @@ literature/Accuracy rollout pass or change the scientific standards-review date.
 - [PQ TLS Handshake](https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/)
 - [HQC Vault](https://systemslibrarian.github.io/crypto-lab-hqc-vault/)
 - [McEliece Gate](https://systemslibrarian.github.io/crypto-lab-mceliece-gate/)
+- [KEM Trap](https://systemslibrarian.github.io/crypto-lab-kem-trap/)
 
 <!-- END GENERATED RELATED DEMOS -->
 

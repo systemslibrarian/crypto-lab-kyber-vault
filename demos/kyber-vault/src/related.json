@@ -3,5 +3,6 @@
   { "id": "hybrid-wire", "title": "Hybrid Wire" },
   { "id": "pq-tls-handshake", "title": "PQ TLS Handshake" },
   { "id": "hqc-vault", "title": "HQC Vault" },
-  { "id": "mceliece-gate", "title": "McEliece Gate" }
+  { "id": "mceliece-gate", "title": "McEliece Gate" },
+  { "id": "kem-trap", "title": "KEM Trap" }
 ]

@@ -72,6 +72,15 @@ test.describe('Kyber Vault Challenge', () => {
     });
   }
 
+  test('the implicit-rejection exercise links to the KEM Trap lab that its explanation names', async ({ page }) => {
+    await page.goto('./#challenge');
+    await page.locator('#student-exercise').selectOption('kyber-implicit-rejection');
+    await expect(page.locator('#student-card').getByRole('link', { name: /^KEM Trap/ })).toHaveAttribute(
+      'href',
+      'https://systemslibrarian.github.io/crypto-lab-kem-trap/',
+    );
+  });
+
   test('the Challenge is the last tab, keeps the program across tabs and owns the address', async ({ page }) => {
     await page.goto('.');
     const tabs = page.locator('[role="tablist"] [role="tab"]');
